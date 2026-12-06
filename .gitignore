@@ -31,27 +31,3 @@ build/
 
 ### VS Code ###
 .vscode/
-
-
-
-
-# Eclipse workspace
-.metadata/
-.settings/
-.project
-.classpath
-
-# Java build files
-target/
-*.class
-
-# Error logs
-hs_err_pid*.log
-
-# IDE files
-.idea/
-.vscode/
-
-# OS files
-.DS_Store
-Thumbs.db
