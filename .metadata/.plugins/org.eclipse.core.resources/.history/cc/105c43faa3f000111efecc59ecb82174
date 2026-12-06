@@ -1,0 +1,149 @@
+
+<html th:replace="~{Admin/Adminbase::layout(~{::main})}">
+
+<body>
+
+    <main>
+
+        <style>
+
+            .doctor-container {
+                padding: 30px 15px;
+                background-color: #f4f7fb;
+                min-height: 80vh;
+            }
+
+            .doctor-card {
+                border: none;
+                border-radius: 12px;
+                overflow: hidden;
+            }
+
+            .doctor-header {
+                background: linear-gradient(135deg, #0d6efd, #084298);
+                color: white;
+                padding: 18px 22px;
+            }
+
+            .doctor-header h3 {
+                margin: 0;
+                font-weight: 600;
+            }
+
+            .doctor-table thead th {
+                background-color: #17365d;
+                color: white;
+                padding: 14px;
+                vertical-align: middle;
+                white-space: nowrap;
+            }
+
+            .doctor-table tbody td {
+                padding: 12px;
+                vertical-align: middle;
+            }
+
+            .doctor-table tbody tr:hover {
+                background-color: #eef5ff;
+            }
+
+            .doctor-status {
+                font-weight: 600;
+            }
+
+            .empty-message {
+                color: #dc3545;
+                font-weight: 600;
+                padding: 20px;
+            }
+
+        </style>
+
+        <div class="container-fluid doctor-container">
+
+            <div class="row">
+
+                <div class="col-sm-12">
+
+                    <div class="card doctor-card shadow">
+
+                        <!-- Card Header -->
+                        <div class="doctor-header">
+
+                            <h3>
+                                <i class="fa fa-user-md me-2"></i>
+                                Manage Docters
+                            </h3>
+
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="card-body">
+
+                            <div class="table-responsive">
+
+                                <table class="table table-bordered table-hover text-center doctor-table">
+
+                                    <thead>
+
+                                        <tr>
+                                            <th>S.No.</th>
+                                            <th>Docter Name</th>
+                                            <th>Email</th>
+                                            <th>Mobile</th>
+                                            <th>Status</th>
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody>
+
+                                        <!-- Docter List -->
+                                        <tr th:each="docter, status : ${docterList}">
+
+                                            <td th:text="${status.count}"></td>
+
+                                            <td th:text="${docter.name}"></td>
+
+                                            <td th:text="${docter.email}"></td>
+
+                                            <td th:text="${docter.mobile}"></td>
+
+                                            <td>
+                                                <span class="doctor-status"
+                                                      th:text="${docter.status}">
+                                                </span>
+                                            </td>
+
+                                        </tr>
+
+                                        <!-- Empty Message -->
+                                        <tr th:if="${#lists.isEmpty(docterList)}">
+
+                                            <td colspan="5" class="empty-message">
+                                                No Docters Found!
+                                            </td>
+
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

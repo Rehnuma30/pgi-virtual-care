@@ -1,0 +1,65 @@
+<html th:replace="~{base::layout(~{::main})}">
+	<body>
+		
+		<main>
+			<div class="row">
+			           <div class="col-sm-12">
+			               <h2 class="text-center py-5 my-3 bg-dark text-light fw-bold">Contact Us</h2>
+			           </div>
+			       </div>
+			       <div class="row">
+			           <div class="col-sm-10 mx-auto shadow p-3 mt-4">
+			               <div class="row">
+			                   <div class="col-sm-6 mt-4">
+								<div class="row">
+									 <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7290445.87155488!2d80.946166!3d26.846693699999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bff6480e7e3cf%3A0xcf411158e153a915!2sHospital!5e0!3m2!1sen!2sin!4v1753891749980!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+										
+									</iframe>
+								</div>
+							   </div>
+			                   <div class="col-sm-6">
+			                       <form method="post" th:object="${enquiry}">
+			                   <div class="row">
+			                       <div class="col-sm-12">
+			                           <label>Enter Your Name:</label>
+			                          <input type="text" th:field="${enquiry.name}" class="form-control" placeholder="Your Name">
+			                       </div>
+								   <div class="col-sm-12 mt-3">
+									<label>Select Your Gender</label>
+									<select th:field="${enquiry.gender}" class="form-control">
+										<option value="Male">Male</option>
+										<option value="Female">Female</option>
+										<option value="Other">Other</option>
+									</select>
+								   </div>
+								   <div class="col-sm-12 mt-3">
+									<label>Enter contact Number</label>
+									<input type="number" th:field="${enquiry.contactNo}" class="form-control" placeholder="Your Contact">
+								   </div>
+								   <div class="col-sm-12 mt-3">
+									<label>Enter Your Email</label>
+									<input type="email" th:field="${enquiry.email}" class="form-control">
+								   </div>
+								   <div class="col-sm-12 mt-3">
+									<label>Enter Enquiry Subject</label>
+									<input type="text" th:field="${enquiry.subject}" class="form-control">
+								   </div>
+								   <div class="col-sm-12 mt-3">
+									<label>Enter Enquiry Message</label>
+									<textarea rows="2" class="form-control" th:field="${enquiry.message}"></textarea>
+								   </div>
+								   <div class="col-sm-12 mt-3 text-center">
+									<button type="sumbit" class="btn btn-primary">Sumbit</button>
+								   </div>
+			                   </div>
+			               </form>
+			                   </div>
+			               </div>
+			           </div>
+			       </div>
+			
+		
+		</main>
+				
+			</body>
+</html>

@@ -1,0 +1,176 @@
+package com.myproject.PGIVirtualCare.Model;
+
+import java.time.LocalDateTime;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table
+public class Users {
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private long id;
+
+	private String name;
+
+	public long getId() {
+		return id;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public String getAge() {
+		return age;
+	}
+
+	public String getContectNumber() {
+		return contectNumber;
+	}
+
+	public String getEmail() {
+		return email;
+	}
+
+	public String getPassword() {
+		return password;
+	}
+
+	public String getAdharNumber() {
+		return adharNumber;
+	}
+
+	public String getGender() {
+		return gender;
+	}
+
+	public String getAddress() {
+		return address;
+	}
+
+	public String getProfilePic() {
+		return profilePic;
+	}
+
+	public String getAvailableTime() {
+		return availableTime;
+	}
+
+	public String getSpecialization() {
+		return specialization;
+	}
+
+	public LocalDateTime getRegDate() {
+		return regDate;
+	}
+
+	public userRole getRole() {
+		return role;
+	}
+
+	public userStatus getStatus() {
+		return status;
+	}
+
+	public void setId(long id) {
+		this.id = id;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public void setAge(String age) {
+		this.age = age;
+	}
+
+	public void setContectNumber(String contectNumber) {
+		this.contectNumber = contectNumber;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
+
+	public void setPassword(String password) {
+		this.password = password;
+	}
+
+	public void setAdharNumber(String adharNumber) {
+		this.adharNumber = adharNumber;
+	}
+
+	public void setGender(String gender) {
+		this.gender = gender;
+	}
+
+	public void setAddress(String address) {
+		this.address = address;
+	}
+
+	public void setProfilePic(String profilePic) {
+		this.profilePic = profilePic;
+	}
+
+	public void setAvailableTime(String availableTime) {
+		this.availableTime = availableTime;
+	}
+
+	public void setSpecialization(String specialization) {
+		this.specialization = specialization;
+	}
+
+	public void setRegDate(LocalDateTime regDate) {
+		this.regDate = regDate;
+	}
+
+	public void setRole(userRole role) {
+		this.role = role;
+	}
+
+	public void setStatus(userStatus status) {
+		this.status = status;
+	}
+
+	private String age;
+	private String contectNumber;
+
+	@Column(unique = true, nullable = false)
+	private String email;
+
+	@Column(nullable = false, length = 12)
+	private String password;
+	private String adharNumber;
+	private String gender;
+
+	@Column(length = 500)
+	private String address;
+
+	@Column(length = 1000)
+	private String profilePic;
+	private String availableTime;
+	private String specialization;
+	private LocalDateTime regDate;
+
+	@Enumerated(EnumType.STRING)
+	private userRole role;
+
+	@Enumerated(EnumType.STRING)
+	private userStatus status;
+
+	public enum userStatus {
+		PENDING, APPROVED, DISABLE
+	}
+
+	public enum userRole {
+		ADMIN, DOCTOR, PATIENT
+	}
+}

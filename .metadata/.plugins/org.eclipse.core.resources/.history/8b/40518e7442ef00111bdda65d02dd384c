@@ -1,0 +1,803 @@
+
+<!DOCTYPE html>
+<html lang="en" th:fragment="layout(content)">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>PGI VirtualCare | Online Healthcare</title>
+
+    <!-- Bootstrap CSS -->
+    <link th:href="@{/css/bootstrap.css}" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+
+    <style>
+
+        /* ===== GENERAL ===== */
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f7faff;
+        }
+
+        /* ===== TOP SOCIAL BAR ===== */
+
+        .top-bar {
+            background: #14264b;
+            padding: 9px 0;
+            color: white;
+            font-size: 13px;
+        }
+
+        .top-bar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+            transition: 0.3s;
+        }
+
+        .top-bar a:hover {
+            color: #10c6d7;
+        }
+
+        .top-bar i {
+            margin-right: 5px;
+        }
+
+        .social-top a {
+            font-size: 15px;
+            margin-left: 16px;
+        }
+
+        /* ===== NAVBAR ===== */
+
+        .header-wrapper {
+            background: white;
+            box-shadow: 0 3px 18px rgba(0, 0, 0, 0.08);
+            z-index: 999;
+        }
+
+        .main-navbar {
+            padding: 13px 0;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #0879c9, #10c6d7);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .brand-text h3 {
+            font-size: 21px;
+            font-weight: 800;
+            color: #17366b;
+            margin: 0;
+        }
+
+        .brand-text span {
+            color: #10b9ce;
+        }
+
+        .brand-text small {
+            color: #718096;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .navbar-nav {
+            gap: 5px;
+        }
+
+        .navbar-nav .nav-link {
+            color: #263b5c !important;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 12px 15px !important;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: #08aeca !important;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #10c6d7;
+            bottom: 5px;
+            left: 15px;
+            transition: 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover::after {
+            width: calc(100% - 30px);
+        }
+
+        /* LOGIN DROPDOWN */
+
+        .dropdown-menu {
+            border: none;
+            border-radius: 10px;
+            padding: 8px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .dropdown-item {
+            padding: 10px 15px;
+            border-radius: 6px;
+            color: #263b5c;
+            font-weight: 500;
+        }
+
+        .dropdown-item:hover {
+            background: #eafaff;
+            color: #079bb9;
+        }
+
+        .dropdown-item i {
+            width: 22px;
+            color: #0aaec8;
+        }
+
+        /* NAVBAR BUTTON */
+
+        .navbar-toggler {
+            border: 1px solid #10b9ce;
+            color: #0879c9;
+            padding: 8px 12px;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+
+        .main-content {
+            min-height: 400px;
+        }
+
+        /* ===== FOOTER ===== */
+
+        .footer-section {
+            background: #14264b;
+            color: white;
+            padding: 55px 0 15px;
+        }
+
+        .footer-heading {
+            color: #10c6d7;
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .footer-line {
+            width: 65px;
+            height: 3px;
+            background: #10c6d7;
+            margin-bottom: 22px;
+        }
+
+        .footer-section p {
+            color: #d8e2f2;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 11px;
+        }
+
+        .footer-section ul li a {
+            color: #d8e2f2;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: #10c6d7;
+            padding-left: 5px;
+        }
+
+        .footer-contact i {
+            color: #10c6d7;
+            width: 23px;
+        }
+
+        /* NEWSLETTER */
+
+        .newsletter-input {
+            border: none;
+            padding: 11px;
+        }
+
+        .newsletter-btn {
+            background: #10c6d7;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-weight: 600;
+        }
+
+        .newsletter-btn:hover {
+            background: #079bb9;
+            color: white;
+        }
+
+        /* SOCIAL ICONS */
+
+        .footer-social {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .footer-social a {
+            width: 38px;
+            height: 38px;
+            background: #263e70;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .footer-social a:hover {
+            background: #10c6d7;
+            color: white;
+            transform: translateY(-4px);
+        }
+
+        /* COPYRIGHT */
+
+        .copyright {
+            border-top: 1px solid #40547d;
+            margin-top: 35px;
+            padding-top: 18px;
+        }
+
+        .copyright p {
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .copyright a {
+            color: #10c6d7;
+            text-decoration: none;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 991px) {
+
+            .navbar-nav {
+                padding-top: 15px;
+            }
+
+            .navbar-nav .nav-link {
+                padding: 10px 5px !important;
+            }
+
+            .navbar-nav .nav-link::after {
+                display: none;
+            }
+
+            .social-top {
+                text-align: center;
+                margin-top: 8px;
+            }
+
+            .top-contact {
+                text-align: center;
+            }
+
+            .footer-section {
+                padding: 40px 15px 15px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ===== TOP SOCIAL BAR START ===== -->
+
+    <div class="top-bar">
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-6 top-contact">
+
+                    <span class="me-3">
+                        <i class="fa-solid fa-envelope"></i>
+                        info@example.com
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-phone"></i>
+                        +91 56545643578
+                    </span>
+
+                </div>
+
+                <div class="col-lg-6 text-lg-end social-top">
+
+                    <span>Follow Us:</span>
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="YouTube">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+
+                    <a href="#" aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="#" aria-label="WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== TOP SOCIAL BAR END ===== -->
+
+
+    <!-- ===== NAVBAR START ===== -->
+
+    <div class="header-wrapper sticky-top">
+
+        <nav class="navbar navbar-expand-lg main-navbar">
+
+            <div class="container">
+
+                <!-- LOGO -->
+
+                <a class="navbar-brand" th:href="@{/}">
+
+                    <div class="brand-icon">
+                        <i class="fa-solid fa-house-chimney-medical"></i>
+                    </div>
+
+                    <div class="brand-text">
+
+                        <h3>PGI <span>VIRTUALCARE</span></h3>
+
+                        <small>YOUR HEALTH, OUR PRIORITY</small>
+
+                    </div>
+
+                </a>
+
+
+                <!-- MOBILE BUTTON -->
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent"
+                        aria-controls="navbarSupportedContent"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+
+                <!-- NAVIGATION LINKS -->
+
+                <div class="collapse navbar-collapse justify-content-end"
+                     id="navbarSupportedContent">
+
+                    <ul class="navbar-nav align-items-lg-center">
+
+                        <li class="nav-item">
+                            <a class="nav-link" th:href="@{/}">
+                                <i class="fa-solid fa-house me-1"></i>
+                                Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" th:href="@{/aboutus}">
+                                About
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" th:href="@{/Registration}">
+                                Registration
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" th:href="@{/services}">
+                                Services
+                            </a>
+                        </li>
+
+                        <!-- LOGIN DROPDOWN -->
+
+                        <li class="nav-item dropdown">
+
+                            <a class="nav-link dropdown-toggle"
+                               href="#"
+                               role="button"
+                               data-bs-toggle="dropdown"
+                               aria-expanded="false">
+
+                                <i class="fa-solid fa-right-to-bracket me-1"></i>
+                                Login
+
+                            </a>
+
+                            <ul class="dropdown-menu">
+
+                                <li>
+                                    <a class="dropdown-item" th:href="@{/AdminLogin}">
+                                        <i class="fa-solid fa-user-shield"></i>
+                                        Admin Login
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item" th:href="@{/PatientLogin}">
+                                        <i class="fa-solid fa-user"></i>
+                                        Patient Login
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item" th:href="@{/DocterLogin}">
+                                        <i class="fa-solid fa-user-doctor"></i>
+                                        Doctor Login
+                                    </a>
+                                </li>
+
+                            </ul>
+
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" th:href="@{/ContactUs}">
+                                Contact
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </div>
+
+    <!-- ===== NAVBAR END ===== -->
+
+
+    <!-- ===== MAIN CONTENT START ===== -->
+
+    <div class="main-content" th:replace="${content}">
+
+    </div>
+
+    <!-- ===== MAIN CONTENT END ===== -->
+
+
+    <!-- ===== FOOTER START ===== -->
+
+    <footer class="footer-section">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <!-- GET IN TOUCH -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <h4 class="footer-heading">GET IN TOUCH</h4>
+
+                    <div class="footer-line"></div>
+
+                    <p>
+                        Have a question or feedback?
+                        Get in touch with us. We are always
+                        here to help you.
+                    </p>
+
+                    <ul class="footer-contact">
+
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>123 Street, Lucknow, UP</span>
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>info@example.com</span>
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+91 56545643578</span>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- QUICK LINKS -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <h4 class="footer-heading">QUICK LINKS</h4>
+
+                    <div class="footer-line"></div>
+
+                    <ul>
+
+                        <li>
+                            <a th:href="@{/}">
+                                <i class="fa-solid fa-angle-right me-2"></i>
+                                Home
+                            </a>
+                        </li>
+
+                        <li>
+                            <a th:href="@{/aboutus}">
+                                <i class="fa-solid fa-angle-right me-2"></i>
+                                About Us
+                            </a>
+                        </li>
+
+                        <li>
+                            <a th:href="@{/services}">
+                                <i class="fa-solid fa-angle-right me-2"></i>
+                                Services
+                            </a>
+                        </li>
+
+                        <li>
+                            <a th:href="@{/ContactUs}">
+                                <i class="fa-solid fa-angle-right me-2"></i>
+                                Contact Us
+                            </a>
+                        </li>
+
+                        <li>
+                            <a th:href="@{/Registration}">
+                                <i class="fa-solid fa-angle-right me-2"></i>
+                                Registration
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- POPULAR LINKS -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <h4 class="footer-heading">POPULAR LINKS</h4>
+
+                    <div class="footer-line"></div>
+
+                    <ul>
+
+                        <li>
+                            <a th:href="@{/AdminLogin}">
+                                <i class="fa-solid fa-angle-right me-2"></i>
+                                Admin Login
+                            </a>
+                        </li>
+
+                        <li>
+                            <a th:href="@{/PatientLogin}">
+                                <i class="fa-solid fa-angle-right me-2"></i>
+                                Patient Login
+                            </a>
+                        </li>
+
+                        <li>
+                            <a th:href="@{/DocterLogin}">
+                                <i class="fa-solid fa-angle-right me-2"></i>
+                                Doctor Login
+                            </a>
+                        </li>
+
+                        <li>
+                            <a th:href="@{/services}">
+                                <i class="fa-solid fa-angle-right me-2"></i>
+                                Our Services
+                            </a>
+                        </li>
+
+                        <li>
+                            <a th:href="@{/ContactUs}">
+                                <i class="fa-solid fa-angle-right me-2"></i>
+                                Contact Support
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- NEWSLETTER AND SOCIAL MEDIA -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <h4 class="footer-heading">NEWSLETTER</h4>
+
+                    <div class="footer-line"></div>
+
+                    <p>
+                        Subscribe to receive our latest
+                        healthcare updates.
+                    </p>
+
+                    <form class="d-flex" role="search">
+
+                        <div class="input-group">
+
+                            <input class="form-control newsletter-input"
+                                   type="email"
+                                   placeholder="Email Address"
+                                   aria-label="Email Address">
+
+                            <button class="btn newsletter-btn" type="submit">
+                                Sign Up
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <br>
+
+                    <h6 class="footer-heading">FOLLOW US</h6>
+
+                    <div class="footer-social">
+
+                        <a href="#" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+
+                        <a href="#" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+
+                        <a href="#" aria-label="YouTube">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+
+                        <a href="#" aria-label="LinkedIn">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+
+                        <a href="#" aria-label="WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- COPYRIGHT -->
+
+            <div class="copyright">
+
+                <div class="row align-items-center">
+
+                    <div class="col-md-6 text-md-start text-center">
+
+                        <p>
+                            &copy; <a th:href="@{/}">PGI VirtualCare</a>.
+                            All Rights Reserved.
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-6 text-md-end text-center">
+
+                        <p>
+                            Designed by
+                            <a href="#">Saurabh Kumar Gupta</a>
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- ===== FOOTER END ===== -->
+
+
+    <!-- BOOTSTRAP JS -->
+
+    <script th:src="@{/js/bootstrap.bundle.js}"></script>
+
+    <!-- AOS JS -->
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+    </script>
+
+</body>
+
+</html>

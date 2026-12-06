@@ -1,0 +1,52 @@
+<html th:replace="~{Admin/Adminbase::layout(~{::main})}">
+	
+	
+			<body style="margin: 0; font-family: 'Segoe UI', sans-serif; background: linear-gradient(to right, #f0f2f5, #e0eafc);">
+<main>
+			  <div style="text-align: center; padding: 40px 20px;">
+			    <h1 style="margin: 0; color: #2c3e50; font-size: 36px;">PGI Admin Dashboard</h1>
+			    <p style="color: #555; font-size: 18px;">Welcome, Administrator. Manage core functions below.</p>
+			  </div>
+
+			  <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 30px; padding: 20px 40px;">
+
+			    <!-- Card 1: Manage Users -->
+			    <div 
+			      style="background-color: white; width: 300px; padding: 30px; border-radius: 15px; box-shadow: 0 6px 20px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s, box-shadow 0.3s;"
+			      onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.15)'"
+			      onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 6px 20px rgba(0,0,0,0.1)'"
+			    >
+			      <div style="font-size: 50px; color: #3498db; margin-bottom: 15px;">👥</div>
+			      <h2 style="color: #3498db; margin: 10px 0;">Manage Users</h2>
+			      <p style="color: #555;">Handle user accounts for doctors, students, and staff with full control.</p>
+			    </div>
+
+			    <!-- Card 2: Appointments -->
+			    <div 
+			      style="background-color: white; width: 300px; padding: 30px; border-radius: 15px; box-shadow: 0 6px 20px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s, box-shadow 0.3s;"
+			      onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.15)'"
+			      onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 6px 20px rgba(0,0,0,0.1)'"
+			    >
+			      <div style="font-size: 50px; color: #27ae60; margin-bottom: 15px;">📅</div>
+			      <h2 style="color: #27ae60; margin: 10px 0;">Appointments</h2>
+			      <p style="color: #555;">Schedule and oversee appointments across all departments.</p>
+			    </div>
+
+			    <!-- Card 3: Reports -->
+			    <div 
+			      style="background-color: white; width: 300px; padding: 30px; border-radius: 15px; box-shadow: 0 6px 20px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s, box-shadow 0.3s;"
+			      onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.15)'"
+			      onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 6px 20px rgba(0,0,0,0.1)'"
+			    >
+			      <div style="font-size: 50px; color: #e67e22; margin-bottom: 15px;">📊</div>
+			      <h2 style="color: #e67e22; margin: 10px 0;">Reports</h2>
+			      <p style="color: #555;">Generate insightful reports on usage, departments, and outcomes.</p>
+			    </div>
+
+			  </div>
+
+		
+
+		</main>
+	</body>
+</html>

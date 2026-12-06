@@ -1,0 +1,103 @@
+```html
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org"
+      th:fragment="layout(content)">
+
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <title>PGI Virtual Care</title>
+
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no"
+          name="viewport" />
+
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i">
+
+    <!-- Data Table CSS -->
+    <link rel="stylesheet" type="text/css"
+          href="https://cdn.datatables.net/1.10.20/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" type="text/css"
+          href="https://cdn.datatables.net/buttons/1.6.1/css/buttons.dataTables.min.css">
+    <link rel="stylesheet"
+          href="https://cdn.datatables.net/2.1.3/css/dataTables.bootstrap5.css" />
+
+    <link rel="stylesheet" href="../assets/css/ready.css">
+    <link rel="stylesheet" href="../assets/css/demo.css">
+    <link rel="stylesheet" href="../css/table.css">
+
+    <style type="text/css">
+        td, th {
+            white-space: nowrap !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <div class="main-header">
+
+        <div class="logo-header text-center">
+            <a href="dashboard" class="logo">
+                PGI VirtualCare
+            </a>
+
+            <button class="navbar-toggler sidenav-toggler ml-auto"
+                    type="button"
+                    data-toggle="collapse"
+                    data-target="collapse"
+                    aria-controls="sidebar"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <button class="topbar-toggler more">
+                <i class="la la-ellipsis-v"></i>
+            </button>
+        </div>
+
+        <!-- Navbar without Profile -->
+        <nav class="navbar navbar-header navbar-expand-lg">
+            <div class="container-fluid">
+                <ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
+                </ul>
+            </div>
+        </nav>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-panel w-100">
+
+        <div class="content">
+            <div th:replace="${content}"></div>
+        </div>
+
+        <footer class="footer">
+            <div class="container-fluid">
+
+                <nav class="pull-left">
+                    <ul class="nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="dashboard">Dashboard</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Help</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="">Licenses</a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="copyright ml-auto">
+                    2025, made with
+                    <i class="la la-heart heart text-danger"></i>
+                    by
+                    <a href

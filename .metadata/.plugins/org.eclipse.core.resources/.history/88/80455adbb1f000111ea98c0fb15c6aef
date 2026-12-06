@@ -1,0 +1,231 @@
+
+<html th:replace="~{Docter/DocterBase::layout(~{::main})}">
+<body>
+
+<main>
+
+<style>
+.dashboard {
+    padding: 25px;
+    background: #f4f7fc;
+    min-height: 85vh;
+}
+
+.dashboard-header {
+    background: linear-gradient(120deg, #123b65, #247ba0);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+}
+
+.dashboard-header h2 {
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.dashboard-header p {
+    margin: 0;
+    opacity: 0.85;
+}
+
+.stat-card {
+    border: none;
+    border-radius: 15px;
+    padding: 25px 15px;
+    color: white;
+    min-height: 165px;
+    margin-bottom: 25px;
+    transition: all 0.4s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.10);
+}
+
+.stat-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.18);
+}
+
+.stat-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.stat-card h5 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.card-blue {
+    background: linear-gradient(135deg, #2878d0, #174b91);
+}
+
+.card-dark {
+    background: linear-gradient(135deg, #424b57, #202833);
+}
+
+.card-green {
+    background: linear-gradient(135deg, #20a878, #08794f);
+}
+
+.card-red {
+    background: linear-gradient(135deg, #ef5350, #b71c1c);
+}
+
+.card-orange {
+    background: linear-gradient(135deg, #f5a623, #d97706);
+}
+
+.card-cyan {
+    background: linear-gradient(135deg, #16b9c9, #087b91);
+}
+
+.section-title {
+    color: #183b59;
+    font-weight: 700;
+    margin: 15px 0 22px;
+}
+
+.info-box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    transition: 0.3s;
+    height: 100%;
+}
+
+.info-box:hover {
+    transform: translateY(-5px);
+}
+
+.info-box h5 {
+    color: #183b59;
+    font-weight: 700;
+}
+
+.info-box p {
+    color: #777;
+}
+
+@media(max-width:576px) {
+    .dashboard {
+        padding: 12px;
+    }
+
+    .dashboard-header {
+        padding: 22px;
+    }
+
+    .stat-card {
+        min-height: 145px;
+    }
+}
+</style>
+
+<div class="dashboard">
+
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+        <h2>Welcome, Docter! 👨‍⚕️</h2>
+        <p>Manage your patients, appointments and prescriptions from one place.</p>
+    </div>
+
+    <!-- Statistics -->
+    <h4 class="section-title">Dashboard Overview</h4>
+
+    <div class="row">
+
+        <div class="col-lg-4 col-md-6">
+            <div class="stat-card card-blue text-center">
+                <div class="stat-icon">👨‍⚕️</div>
+                <h5>Total Docters</h5>
+                <h2 th:text="${totalDoctors}">10</h2>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="stat-card card-dark text-center">
+                <div class="stat-icon">🧑‍🤝‍🧑</div>
+                <h5>Total Patients</h5>
+                <h2 th:text="${totalPatients}">50</h2>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="stat-card card-green text-center">
+                <div class="stat-icon">📅</div>
+                <h5>Total Appointments</h5>
+                <h2 th:text="${totalAppointments}">20</h2>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="stat-card card-red text-center">
+                <div class="stat-icon">💊</div>
+                <h5>Total Prescriptions</h5>
+                <h2 th:text="${totalPrescription}">10</h2>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="stat-card card-orange text-center">
+                <div class="stat-icon">✅</div>
+                <h5>Approved Appointments</h5>
+                <h2 th:text="${approvedAppointment}">10</h2>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="stat-card card-cyan text-center">
+                <div class="stat-icon">❌</div>
+                <h5>Cancelled Appointments</h5>
+                <h2 th:text="${cancelledAppointment}">5</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Quick Information -->
+    <h4 class="section-title mt-3">Docter Services</h4>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-3">
+            <div class="info-box text-center">
+                <div style="font-size:40px;">🩺</div>
+                <h5>Manage Patients</h5>
+                <p>View and manage patient details.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="info-box text-center">
+                <div style="font-size:40px;">📋</div>
+                <h5>Appointments</h5>
+                <p>Manage patient appointments.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="info-box text-center">
+                <div style="font-size:40px;">💊</div>
+                <h5>Prescriptions</h5>
+                <p>Create and manage prescriptions.</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</main>
+
+</body>
+</html>

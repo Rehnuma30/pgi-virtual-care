@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org"
+      th:fragment="layout(content)">
+
+<head>
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <title>Doctor Zone - PGI VirtualCare</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900">
+
+    <!-- DataTable CSS -->
+    <link rel="stylesheet"
+          href="https://cdn.datatables.net/1.10.20/css/jquery.dataTables.min.css">
+
+    <link rel="stylesheet"
+          href="https://cdn.datatables.net/buttons/1.6.1/css/buttons.dataTables.min.css">
+
+    <link rel="stylesheet"
+          href="https://cdn.datatables.net/2.1.3/css/dataTables.bootstrap5.css">
+
+    <link rel="stylesheet" href="../assets/css/ready.css">
+    <link rel="stylesheet" href="../assets/css/demo.css">
+    <link rel="stylesheet" href="../css/table.css">
+
+    <style>
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: #f4f7fc;
+        }
+
+        td, th {
+            white-space: nowrap !important;
+        }
+
+        .main-header {
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .logo-header {
+            background: #1572e8 !important;
+        }
+
+        .logo-header .logo {
+            color: #ffffff !important;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .navbar-header {
+            background: #ffffff !important;
+        }
+
+        .profile-pic {
+            color: #263445 !important;
+            font-weight: 700;
+            text-decoration: none !important;
+            padding: 10px 15px;
+        }
+
+        .profile-pic:hover {
+            color: #1572e8 !important;
+        }
+
+        .dropdown-user {
+            min-width: 230px;
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+        }
+
+        .dropdown-user .user-box {
+            padding: 15px;
+        }
+
+        .dropdown-user .u-text h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #263445;
+        }
+
+        .dropdown-user .u-text p {
+            font-size: 13px;
+        }
+
+        .sidebar {
+            background: #ffffff !important;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.04);
+        }
+
+        .sidebar .nav li a {
+            color: #526174;
+            font-weight: 600;
+            border-radius: 8px;
+            margin: 4px 12px;
+            padding: 12px 15px;
+        }
+
+        .sidebar .nav li a i {
+            color: #1572e8;
+            font-size: 20px;
+        }
+
+        .sidebar .nav li a:hover,
+        .sidebar .nav li.active a {
+            background: #eaf3ff;
+            color: #1572e8;
+        }
+
+        .sidebar .nav li.active a i {
+            color: #1572e8;
+        }
+
+        .sidebar .user {
+            padding: 20px 15px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .sidebar .user .info span {
+            color: #263445;
+            font-weight: 700;
+        }
+
+        .sidebar .user-level {
+            display: block;
+            color: #8492a6 !important;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .main-panel {
+            background: #f4f7fc;
+        }
+
+        .content {
+            padding: 25px;
+            min-height: calc(100vh - 120px);
+        }
+
+        .footer {
+            background: #ffffff;
+            border-top: 1px solid #edf0f5;
+        }
+
+        .footer .copyright {
+            color: #718096;
+        }
+
+        .dropdown-menu .dropdown-item:hover {
+            background: #eaf3ff;
+            color: #1572e8;
+        }
+
+        @media(max-width: 768px) {
+            .content {
+                padding: 15px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- HEADER -->
+    <div class="main-header">
+
+        <div class="logo-header text-center">
+
+            <a th:href="@{/Docter/DoctorDashboard}" class="logo">
+                PGI VirtualCare
+            </a>
+
+            <button class="navbar-toggler sidenav-toggler ml-auto"
+                    type="button"
+                    data-toggle="collapse"
+                    data-target="collapse"
+                    aria-controls="sidebar"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <button class="topbar-toggler more">
+                <i class="la la-ellipsis-v"></i>
+            </button>
+
+        </div>
+
+        <!-- TOP NAVBAR -->
+        <nav class="navbar navbar-header navbar-expand-lg">
+
+            <div class="container-fluid">
+
+                <ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
+
+                    <li class="nav-item dropdown">
+
+                        <a class="dropdown-toggle profile-pic"
+                           data-toggle="dropdown"
+                           href="#"
+                           aria-expanded="false">
+
+                            <i class="la la-user-circle"></i>
+
+                            <span th:text="${session.loggedInDocter.name}">
+                                Doctor Name
+                            </span>
+
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-user">
+
+                            <li>
+
+                                <div class="user-box">
+
+                                    <div class="u-text">
+
+                                        <h4 th:text="${session.loggedInDocter.name}">
+                                            Doctor Name
+                                        </h4>
+
+                                        <p class="text-muted"
+                                           th:text="${session.loggedInDocter.email}">
+                                            doctor@email.com
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </li>
+
+                            <li><div class="dropdown-divider"></div></li>
+
+                            <li>
+                                <a class="dropdown-item" href="ChangePassword">
+
+                                    <i class="la la-settings"></i>
+                                    Change Password
+
+                                </a>
+                            </li>
+
+                            <li><div class="dropdown-divider"></div></li>
+
+                            <li>
+                                <a class="dropdown-item" href="Logout">
+
+                                    <i class="la la-power-off"></i>
+                                    Logout
+
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </nav>
+
+    </div>
+
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="scrollbar-inner sidebar-wrapper">
+
+            <!-- USER INFORMATION WITHOUT PHOTO -->
+            <div class="user">
+
+                <div class="info">
+
+                    <a href="#">
+
+                        <span>
+
+                            <span th:text="${session.loggedInDocter.name}">
+                                Doctor Name
+                            </span>
+
+                            <span class="user-level">
+                                Doctor Panel
+                            </span>
+
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SIDEBAR MENU -->
+            <ul class="nav">
+
+                <!-- DASHBOARD -->
+                <li class="nav-item" th:classappend="${active1}">
+
+                    <a th:href="@{/Docter/DoctorDashboard}">
+
+                        <i class="la la-dashboard"></i>
+                        <p>Dashboard</p>
+
+                    </a>
+
+                </li>
+
+
+                <!-- MANAGE DOCTORS DROPDOWN -->
+                <li class="nav-item dropdown hidden-care"
+                    th:classappend="${active2}">
+
+                    <a class="nav-link"
+                       href="#"
+                       id="navbarDropdown"
+                       role="button"
+                       data-toggle="dropdown"
+                       aria-haspopup="true"
+                       aria-expanded="false">
+
+                        <i class="la la-user-plus"></i>
+
+                        <p>Manage Doctors</p>
+
+                        <span class="caret"></span>
+
+                    </a>
+
+                    <div class="dropdown-menu w-75"
+                         aria-labelledby="navbarDropdown">
+
+                        <a class="dropdown-item" href="AddDoctors">
+                            Add Doctors
+                        </a>
+
+                        <a class="dropdown-item" href="ViewDoctors">
+                            View &amp; Manage Doctors
+                        </a>
+
+                    </div>
+
+                </li>
+
+
+                
+
+                <!-- APPOINTMENTS -->
+                <li class="nav-item" th:classappend="${active4}">
+
+                    <a href="ViewAppointments">
+
+                        <i class="la la-calendar"></i>
+                        <p>View Appointments</p>
+
+                    </a>
+
+                </li>
+
+
+                
+
+                
+
+                <li class="nav-item py-4">
+                    &nbsp;
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN PANEL -->
+    <div class="main-panel">
+
+        <div class="content">
+
+            <div th:replace="${content}"></div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <div class="container-fluid">
+
+                <nav class="pull-left">
+
+                    <ul class="nav">
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               th:href="@{/Docter/DoctorDashboard}">
+                                Dashboard
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link" href="#">
+                                Help
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link" href="#">
+                                Licenses
+                            </a>
+
+                        </li>
+
+                    </ul>
+
+                </nav>
+
+
+                <div class="copyright ml-auto">
+
+                    2026, made with
+                    <i class="la la-heart heart text-danger"></i>
+                    by
+
+                    <a href="https://www.instagram.com/lucky_agency_4149"
+                       target="_blank">
+                        Rehnuma Alvi
+                    </a>
+
+                </div>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+</div>
+
+
+<!-- MESSAGE ALERT -->
+<input type="hidden"
+       id="msg"
+       th:if="${msg}"
+       th:value="${msg}">
+
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        var msg = document.getElementById("msg");
+
+        if (msg && msg.value.trim() !== "") {
+            alert(msg.value);
+        }
+
+    });
+
+</script>
+
+
+<!-- JAVASCRIPT FILES -->
+<script src="../assets/js/core/jquery.3.2.1.min.js"></script>
+
+<script src="../assets/js/plugin/jquery-ui-1.12.1.custom/jquery-ui.min.js"></script>
+
+<script src="../assets/js/core/popper.min.js"></script>
+
+<script src="../assets/js/core/bootstrap.min.js"></script>
+
+<script src="../assets/js/plugin/chartist/chartist.min.js"></script>
+
+<script src="../assets/js/plugin/chartist/plugin/chartist-plugin-tooltip.min.js"></script>
+
+<script src="../assets/js/plugin/bootstrap-toggle/bootstrap-toggle.min.js"></script>
+
+<script src="../assets/js/plugin/jquery-mapael/jquery.mapael.min.js"></script>
+
+<script src="../assets/js/plugin/jquery-mapael/maps/world_countries.min.js"></script>
+
+<script src="../assets/js/plugin/chart-circle/circles.min.js"></script>
+
+<script src="../assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+
+<script src="../assets/js/ready.min.js"></script>
+
+<script src="../assets/js/demo.js"></script>
+
+
+<!-- DATATABLE JS -->
+<script src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js"></script>
+
+<script src="https://cdn.datatables.net/buttons/1.6.1/js/dataTables.buttons.min.js"></script>
+
+<script src="https://cdn.datatables.net/buttons/1.6.1/js/buttons.flash.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+
+<script src="https://cdn.datatables.net/buttons/1.6.1/js/buttons.html5.min.js"></script>
+
+<script src="https://cdn.datatables.net/buttons/1.6.1/js/buttons.print.min.js"></script>
+
+
+<script>
+
+    $(document).ready(function () {
+
+        if ($('#example').length && !$.fn.DataTable.isDataTable('#example')) {
+
+            $('#example').DataTable({
+
+                dom: 'Bfrtip',
+
+                buttons: [
+                    'copy',
+                    'csv',
+                    'excel',
+                    'pageLength'
+                ],
+
+                lengthMenu: [
+                    [10, 25, 50, 100, -1],
+                    ['10', '25', '50', '100', 'All']
+                ]
+
+            });
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

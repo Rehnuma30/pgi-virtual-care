@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{Patient/Patientbase::layout(~{::main})}">
+
+<body>
+
+<main>
+
+    <div class="container mt-4 mb-5">
+
+        <div class="card shadow-lg border-0">
+
+            <div class="card-header text-white text-center py-3"
+                 style="background: linear-gradient(135deg, #087f8c, #164e63);">
+
+                <h2 class="mb-0">Book Appointment</h2>
+                <p class="mb-0">Schedule Your Doctor Appointment</p>
+
+            </div>
+
+            <div class="card-body p-4">
+
+                <!-- Success / Error Message -->
+                <div th:if="${msg != null}"
+                     class="alert alert-info alert-dismissible fade show"
+                     role="alert">
+
+                    <span th:text="${msg}"></span>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert">
+                    </button>
+
+                </div>
+
+                <form th:action="@{/Patient/BookAppointment}"
+                      th:object="${appointment}"
+                      method="post">
+
+                    <!-- Doctor Selection -->
+                    <div class="mb-3">
+
+                        <label class="form-label fw-bold">
+                            Select Doctor
+                        </label>
+
+                        <select class="form-select"
+                                name="docter.id"
+                                required>
+
+                            <option value="">-- Select Doctor --</option>
+
+                            <option th:each="doctor : ${docterList}"
+                                    th:value="${doctor.id}"
+                                    th:text="${doctor.name}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Appointment Date -->
+                    <div class="mb-3">
+
+                        <label class="form-label fw-bold">
+                            Appointment Date
+                        </label>
+
+                        <input type="date"
+                               class="form-control"
+                               th:field="*{date}"
+                               th:attr="min=${#temporals.format(#temporals.createNow(), 'yyyy-MM-dd')}"
+                               required>
+
+                    </div>
+
+                    <!-- Appointment Time -->
+                    <div class="mb-3">
+
+                        <label class="form-label fw-bold">
+                            Appointment Time
+                        </label>
+
+                        <input type="time"
+                               class="form-control"
+                               th:field="*{time}"
+                               required>
+
+                    </div>
+
+                    <!-- Department -->
+                    <div class="mb-3">
+
+                        <label class="form-label fw-bold">
+                            Department
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               th:value="${appointment.department}"
+                               placeholder="Enter Department"
+                               readonly>
+
+                    </div>
+
+                    <!-- Reason -->
+                    <div class="mb-3">
+
+                        <label class="form-label fw-bold">
+                            Reason for Appointment
+                        </label>
+
+                        <textarea class="form-control"
+                                  th:field="*{reason}"
+                                  rows="4"
+                                  placeholder="Enter your reason for appointment"
+                                  required>
+                        </textarea>
+
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="text-center mt-4">
+
+                        <button type="submit"
+                                class="btn btn-success px-5 py-2">
+
+                            Book Appointment
+
+                        </button>
+
+                        <a th:href="@{/Patient/PatientDashboard}"
+                           class="btn btn-secondary px-4 py-2 ms-2">
+
+                            Back to Dashboard
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

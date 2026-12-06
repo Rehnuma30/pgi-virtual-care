@@ -1,0 +1,299 @@
+
+<style>
+/* ===== MEDICAL REPORT LIST ===== */
+
+.report-table-box {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 25px;
+    border: 1px solid #e1ebf3;
+    box-shadow: 0 5px 20px rgba(16, 61, 102, 0.07);
+}
+
+.report-table-title {
+    color: #103d66;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 22px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e8f2f8;
+}
+
+.report-table-title i {
+    color: #08a5c8;
+    margin-right: 8px;
+}
+
+/* Table Wrapper */
+.report-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+/* Table */
+#reportTable {
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0;
+    margin: 0 !important;
+    background: #ffffff;
+}
+
+/* Heading */
+#reportTable thead th {
+    background: #103d66 !important;
+    color: #ffffff !important;
+    padding: 16px 13px !important;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    border: none !important;
+    border-right: 1px solid rgba(255,255,255,0.12) !important;
+    white-space: nowrap;
+}
+
+#reportTable thead th:first-child {
+    border-radius: 9px 0 0 0;
+}
+
+#reportTable thead th:last-child {
+    border-radius: 0 9px 0 0;
+}
+
+/* Table Body */
+#reportTable tbody td {
+    padding: 15px 13px !important;
+    color: #354d63 !important;
+    font-size: 13px;
+    text-align: center;
+    vertical-align: middle !important;
+    border-bottom: 1px solid #e8f0f6 !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    background: #ffffff !important;
+}
+
+/* Alternate Row */
+#reportTable tbody tr:nth-child(even) td {
+    background: #f3f8fc !important;
+}
+
+/* Hover */
+#reportTable tbody tr:hover td {
+    background: #e3f6fb !important;
+    color: #103d66 !important;
+    transition: 0.2s ease;
+}
+
+/* Patient Name */
+#reportTable tbody td:nth-child(2) {
+    color: #103d66 !important;
+    font-weight: 600;
+}
+
+/* Report Type */
+.report-badge {
+    display: inline-block;
+    background: #e0f7fb !important;
+    color: #087eaa !important;
+    border: 1px solid #b9e8f1;
+    border-radius: 20px;
+    padding: 6px 13px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* View Button */
+.report-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #087eaa, #12aec8);
+    color: #ffffff !important;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: 0.3s ease;
+}
+
+.report-btn:hover {
+    background: #103d66;
+    color: #ffffff !important;
+    box-shadow: 0 4px 10px rgba(8,126,170,0.2);
+    transform: translateY(-2px);
+}
+
+/* Not Available */
+#reportTable tbody td span:not(.report-badge) {
+    color: #8999a8;
+    font-size: 12px;
+}
+
+/* DataTable Controls */
+.dataTables_wrapper {
+    color: #425b70;
+    font-size: 13px;
+}
+
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter {
+    margin-bottom: 18px;
+    color: #34536d !important;
+}
+
+.dataTables_wrapper .dataTables_length select,
+.dataTables_wrapper .dataTables_filter input {
+    border: 1px solid #cbdce9 !important;
+    border-radius: 7px !important;
+    padding: 7px 10px !important;
+    outline: none;
+    background: #ffffff !important;
+    color: #103d66 !important;
+}
+
+.dataTables_wrapper .dataTables_filter input:focus {
+    border-color: #08a5c8 !important;
+    box-shadow: 0 0 0 3px rgba(8,165,200,0.10);
+}
+
+/* Export Buttons */
+.dt-buttons {
+    margin-bottom: 15px;
+}
+
+.dt-buttons .dt-button {
+    background: #103d66 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 6px !important;
+    padding: 8px 14px !important;
+    font-size: 12px !important;
+    margin-right: 5px !important;
+    transition: 0.3s;
+}
+
+.dt-buttons .dt-button:hover {
+    background: #08a5c8 !important;
+    color: #ffffff !important;
+}
+
+/* Pagination */
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    border-radius: 5px !important;
+    color: #103d66 !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background: #087eaa !important;
+    color: #ffffff !important;
+    border: 1px solid #087eaa !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background: #103d66 !important;
+    color: #ffffff !important;
+    border: 1px solid #103d66 !important;
+}
+
+/* Empty Message */
+.report-empty {
+    padding: 35px !important;
+    text-align: center !important;
+    color: #7b8fa1 !important;
+    font-size: 15px !important;
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+    .report-table-box {
+        padding: 15px;
+    }
+
+    .report-table-title {
+        font-size: 18px;
+    }
+
+    #reportTable {
+        min-width: 900px;
+    }
+}
+</style>
+
+<!-- MEDICAL REPORT LIST -->
+<div class="report-table-box">
+
+    <h4 class="report-table-title">
+        <i class="la la-file-medical"></i>
+        Medical Reports List
+    </h4>
+
+    <div class="report-table-wrapper">
+
+        <table id="reportTable" class="table">
+
+            <thead>
+                <tr>
+                    <th>S.No.</th>
+                    <th>Patient Name</th>
+                    <th>Report Title</th>
+                    <th>Report Type</th>
+                    <th>Report Date</th>
+                    <th>Description</th>
+                    <th>Report</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="r, srno : ${medicalReportList}">
+
+                    <td th:text="${srno.count}">1</td>
+
+                    <td th:text="${r.patient.name}">Patient Name</td>
+
+                    <td th:text="${r.reportTitle}">Report Title</td>
+
+                    <td>
+                        <span class="report-badge"
+                              th:text="${r.reportType}">
+                            Blood Test
+                        </span>
+                    </td>
+
+                    <td th:text="${r.reportDate}">03-12-2026</td>
+
+                    <td th:text="${r.description}">Description</td>
+
+                    <td>
+                        <a th:if="${r.reportFile != null}"
+                           th:href="@{/uploads/medical-reports/{file}(file=${r.reportFile})}"
+                           target="_blank"
+                           class="report-btn">
+                            <i class="la la-eye"></i> View Report
+                        </a>
+
+                        <span th:if="${r.reportFile == null}">
+                            Not Available
+                        </span>
+                    </td>
+
+                </tr>
+
+                <tr th:if="${medicalReportList == null or #lists.isEmpty(medicalReportList)}">
+                    <td colspan="7" class="report-empty">
+                        <i class="la la-folder-open"
+                           style="font-size:35px; color:#08a5c8;"></i>
+                        <br><br>
+                        No Medical Reports Available
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+</div>

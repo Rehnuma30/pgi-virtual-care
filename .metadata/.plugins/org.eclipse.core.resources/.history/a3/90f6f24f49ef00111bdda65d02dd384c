@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{Admin/Adminbase::layout(~{::main})}">
+
+<body>
+<main>
+
+<style>
+/* Main Container */
+.medical-report-page {
+    background: #f1f7fc;
+    padding: 25px;
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Header */
+.report-header {
+    background: linear-gradient(135deg, #103d66, #087eaa);
+    color: white;
+    padding: 25px 30px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 18px rgba(16,61,102,0.15);
+}
+
+.report-header h2 {
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+.report-header p {
+    margin: 0;
+    color: #e0f5ff;
+}
+
+/* Summary Card */
+.report-card {
+    background: white;
+    padding: 22px;
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    height: 100%;
+    transition: 0.3s;
+}
+
+.report-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.10);
+}
+
+.report-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    color: white;
+    background: linear-gradient(135deg, #087eaa, #16b8d0);
+}
+
+.report-card h3 {
+    font-size: 25px;
+    font-weight: 700;
+    color: #103d66;
+    margin: 0;
+}
+
+.report-card p {
+    color: #718096;
+    margin: 4px 0 0;
+    font-size: 14px;
+}
+
+/* Table Section */
+.report-table-box {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    margin-top: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.report-table-title {
+    color: #103d66;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+#reportTable {
+    width: 100% !important;
+}
+
+#reportTable thead {
+    background: #103d66;
+    color: white;
+}
+
+#reportTable thead th {
+    padding: 14px 12px;
+    white-space: nowrap;
+    border: none;
+}
+
+#reportTable tbody td {
+    padding: 13px 12px;
+    vertical-align: middle;
+    color: #44546a;
+}
+
+#reportTable tbody tr:hover {
+    background: #f0f9ff;
+}
+
+.report-badge {
+    background: #e0f7fa;
+    color: #087eaa;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.report-btn {
+    background: #087eaa;
+    color: white;
+    padding: 7px 13px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.report-btn:hover {
+    background: #103d66;
+    color: white;
+    text-decoration: none;
+}
+
+.report-empty {
+    text-align: center;
+    padding: 25px;
+    color: #718096;
+}
+
+@media(max-width: 768px) {
+    .medical-report-page {
+        padding: 12px;
+    }
+
+    .report-header {
+        padding: 20px;
+    }
+
+    .report-table-box {
+        padding: 12px;
+    }
+}
+</style>
+
+<div class="medical-report-page">
+
+    <!-- Header -->
+    <div class="report-header">
+        <h2>
+            <i class="la la-file-medical-alt"></i>
+            Manage Medical Reports
+        </h2>
+        <p>View and manage patient medical reports from one place.</p>
+    </div>
+
+    <!-- Summary Card -->
+    <div class="row">
+
+        <div class="col-lg-4 col-md-6 mb-3">
+            <div class="report-card">
+                <div class="report-icon">
+                    <i class="la la-file-medical"></i>
+                </div>
+                <div>
+                    <h3 th:text="${totalMedicalReports != null ? totalMedicalReports : 0}">
+                        0
+                    </h3>
+                    <p>Total Medical Reports</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-3">
+            <div class="report-card">
+                <div class="report-icon">
+                    <i class="la la-calendar-check"></i>
+                </div>
+                <div>
+                    <h3 th:text="${todayReports != null ? todayReports : 0}">
+                        0
+                    </h3>
+                    <p>Today's Reports</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-3">
+            <div class="report-card">
+                <div class="report-icon">
+                    <i class="la la-users"></i>
+                </div>
+                <div>
+                    <h3 th:text="${totalReportPatients != null ? totalReportPatients : 0}">
+                        0
+                    </h3>
+                    <p>Patients with Reports</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Reports Table -->
+    <div class="report-table-box">
+
+        <h4 class="report-table-title">
+            <i class="la la-list-alt"></i>
+            Medical Reports List
+        </h4>
+
+        <div class="table-responsive">
+
+            <table id="reportTable"
+                   class="table table-bordered table-hover">
+
+                <thead>
+                    <tr>
+                        <th>S.No.</th>
+                        <th>Patient Name</th>
+                        <th>Report Title</th>
+                        <th>Report Type</th>
+                        <th>Report Date</th>
+                        <th>Description</th>
+                        <th>Report</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="r, srno : ${medicalReportList}">
+
+                        <td th:text="${srno.count}">1</td>
+
+                        <td th:text="${r.patient.name}">
+                            Patient Name
+                        </td>
+
+                        <td th:text="${r.reportTitle}">
+                            Report Title
+                        </td>
+
+                        <td>
+                            <span class="report-badge"
+                                  th:text="${r.reportType}">
+                                Blood Test
+                            </span>
+                        </td>
+
+                        <td th:text="${r.reportDate}">
+                            03-12-2026
+                        </td>
+
+                        <td th:text="${r.description}">
+                            Report Description
+                        </td>
+
+                        <td>
+                            <a th:if="${r.reportFile != null}"
+                               th:href="@{/uploads/medical-reports/{file}(file=${r.reportFile})}"
+                               target="_blank"
+                               class="report-btn">
+                                <i class="la la-eye"></i> View
+                            </a>
+
+                            <span th:if="${r.reportFile == null}">
+                                Not Available
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${medicalReportList == null or #lists.isEmpty(medicalReportList)}">
+                        <td colspan="7" class="report-empty">
+                            <i class="la la-folder-open"
+                               style="font-size:35px;"></i>
+                            <br>
+                            No Medical Reports Available
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+$(document).ready(function () {
+
+    if ($.fn.DataTable && !$.fn.DataTable.isDataTable('#reportTable')) {
+
+        $('#reportTable').DataTable({
+            pageLength: 10,
+            lengthMenu: [5, 10, 25, 50, 100],
+            ordering: true,
+            searching: true,
+            responsive: true,
+            dom: 'Bfltip',
+            buttons: [
+                'copy',
+                'csv',
+                'excel',
+                'pageLength'
+            ],
+            language: {
+                emptyTable: "No medical reports available",
+                search: "Search Reports:"
+            }
+        });
+
+    }
+
+});
+</script>
+
+</main>
+</body>
+</html>

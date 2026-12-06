@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" th:fragment="layout(content)">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+	<link href="css/bootstrap.css" rel="stylesheet"/>
+	<link href="css/style.css" rel="stylesheet"/>
+	<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  </head>
+  <body>
+		<!----outer start-->
+			<!---navbar start--->
+			              <div class="header-wrapper sticky-top bg-white">
+			                  <nav class="navbar navbar-expand-lg">
+			                      <div class="container">
+								     <a class="navbar-brand fw-bold text-info" href="#" ><h5><i class="fa-solid fa-house-chimney-medical text-info fw-bold"></i></h5>
+									        <h2>PGI VIRTUALCARE</a></h2>
+			                          <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+			                              data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+			                              aria-expanded="false" aria-label="Toggle navigation">
+										  <i class="fas fa-stream"></i>
+			                          </button>
+			                          <div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
+			                              <ul class="navbar-nav mb-lg-0 text-light align-items-center">
+			                                  <li class="nav-item">
+			                                      <a class="nav-link" aria-current="page" href="/ ">Home</a>
+			                                  </li>
+			                                  <li class="nav-item">
+			                                      <a class="nav-link" href="/aboutus">About</a>
+			                                  </li>
+			                                  <li class="nav-item">
+			                                      <a class="nav-link" href="/Registration">Registration</a>
+			                                  </li>
+			                                  <li class="nav-item">
+			                                      <a class="nav-link" href="/services">Service</a>
+			                                  </li>
+											  <li class="nav-item dropdown">
+											            <a class="nav-link active dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+											              Login 
+											            </a>
+											            <ul class="dropdown-menu">
+											              <li><a class="dropdown-item" href="/AdminLogin">Admin Login</a></li>
+											              <li><a class="dropdown-item" href="/PatientLogin">Patient Login</a></li>
+											              <li><a class="dropdown-item" href="/DocterLogin">Doctor Login</a></li>
+											            </ul>
+			                                  <li class="nav-item">
+			                                      <a class="nav-link" href="/ContactUs">Contact</a>
+			                                  </li>
+			                              </ul>
+			                          </div>
+			                      </div>
+			                  </nav>
+			             </div>
+			<!---navbar end-->
+			
+			<!---main content-->
+			<div th:replace="${content}"></div>
+			
+	
+			
+			
+			<!---footer start--->
+			    <div class="foot" style="background-color: #1c294d;">
+			        <div class="contanier px-5">
+			            <div class="row mt-5 py-5">
+			                <div class="row">
+			                    <div class="col-sm-3 ">
+			                        <h4 style="color: #10c6d7;">GET IN TOUCH</h4>
+			                        <div style="border-bottom: 4px solid #354d8f; width: 165px;"></div>
+			                        <br>
+			                        <p style="color: white;">Have a question or feedback? Get<br>
+			                            in Touch- We are always here
+			                        </p>
+			                        <p style="color: white;"><i class="fa-solid fa-location"></i>1 2 3 street Lucknow,UP</p>
+			                        <p style="color: white;"><i class="fa-solid fa-envelope"></i> info@example.com</p>
+			                        <p style="color: white;"><i class="fa-solid fa-phone"></i> +91 56545643578</p>
+			                    </div>
+			                    <div class="col-sm-3">
+			                        <h4 style="color: #10c6d7;">QUICK LINKS</h4>
+			                        <div style="border-bottom: 4px solid #354d8f; width: 145px;"></div><br>
+			                        <ul class="text-decoration-none" style="list-style: initial; color: white;">
+			                            <li><a href="#" class="text-decoration-none text-white">Home</a></li>
+			                            <li><a href="#" class="text-decoration-none text-white">About us</a></li>
+			                            <li><a href="#" class="text-decoration-none text-white">Services</a></li>
+			                            <li><a href="#" class="text-decoration-none text-white">Contact us</a></li>
+			                            <li><a href="#" class="text-decoration-none text-white">Latest Blog</a></li>
+			                        </ul>
+			                    </div>
+			                    <div class="col-sm-3">
+			                        <h4 style="color: #10c6d7;">POPULAR LINKS</h4>
+			                        <div style="border-bottom: 4px solid #354d8f; width: 180px;"></div><br>
+			                        <ul class="list-group-item list-group-item-action border-0"
+			                            style="list-style: initial; color: white; margin-left: 40px;">
+			                            <li><a href="#" class="text-decoration-none text-white">Home</a></li>
+			                            <li><a href="#" class="text-decoration-none text-white">About us</a></li>
+			                            <li><a href="#" class="text-decoration-none text-white">Services</a></li>
+			                            <li><a href="#" class="text-decoration-none text-white">Contact us</a></li>
+			                            <li><a href="#" class="text-decoration-none text-white">Latest Blog</a></li>
+			                        </ul>
+			                    </div>
+			                    <div class="col-sm-3">
+			                        <h4 style="color: #10c6d7;">NEWS LETTER</h4>
+			                        <div style="border-bottom: 4px solid #354d8f; width: 155px;"></div><br>
+			                        <form class="d-flex" role="search">
+			                            <div class="input-group">
+			                                <input class="form-control me-2" type="Email" placeholder="Email Addres"
+			                                    aria-label="Sign Up"/>
+			                                <button class="btn btn" type="submit"
+			                                    style="background-color: #10c6d7; color: white;">Sign Up</button>
+			                            </div>
+			                        </form><br>
+			                        <h6 style="color: #10c6d7;">FOLLOW US</h6>
+			                        <ul class="smi mt-3">
+			                            <li><i class="fa-brands fa-youtube" style="color: white;"></i></li>
+			                            <li><i class="fa-brands fa-facebook" style="color: white;"></i></li>
+			                            <li><i class="fa-brands fa-linkedin" style="color: white;"></i></li>
+			                            <li><i class="fa-brands fa-instagram" style="color: white;"></i></li>
+			                        </ul>
+			                    </div>
+			                </div><br><br>
+			                <hr style="color: white;">
+			                <div class="row">
+			                    <div class="col-sm-6 text-start">
+			                        <p style="font-size: 15px; color: white;">&copy; <a href="#" style="color: #10c6d7;">Softpro
+			                                India.</a> All Rights Reserved.</p>
+			                    </div>
+			                    <div class="col-sm-6 text-end">
+			                        <p style="color: white;">Designed by<a href="#" style="color: #10c6d7;">&nbsp;&nbsp;Saurabh
+			                                kumar Gupta</a></p>
+			                    </div>
+			                </div>
+			            </div>
+			        </div>
+			    </div>
+
+			    <!---footer end--->
+			<!--outer end-->   
+			<script src="js/bootstrap.bundle.js"></script>
+			<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+  </body>
+</html>  

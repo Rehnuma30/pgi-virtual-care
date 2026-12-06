@@ -1,0 +1,275 @@
+
+<html th:replace="~{Docter/DocterBase::layout(~{::main})}">
+
+<body>
+<main>
+
+<style>
+.dashboard-header {
+    background: linear-gradient(120deg, #1572e8, #064b9b);
+    color: white;
+    padding: 28px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 15px rgba(21,114,232,0.15);
+}
+
+.dashboard-header h2 {
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.dashboard-header p {
+    margin: 0;
+    opacity: 0.9;
+}
+
+.stat-card {
+    border: none;
+    border-radius: 12px;
+    padding: 22px;
+    background: white;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+    margin-bottom: 22px;
+    transition: 0.3s;
+    min-height: 145px;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 7px 20px rgba(0,0,0,0.12);
+}
+
+.stat-card h6 {
+    color: #718096;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.stat-card h3 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #263445;
+    margin: 0;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.blue { background: #1572e8; }
+.green { background: #28a745; }
+.orange { background: #ff9800; }
+.red { background: #e74c3c; }
+.cyan { background: #17a2b8; }
+.purple { background: #7952b3; }
+
+.section-heading {
+    font-size: 20px;
+    font-weight: 700;
+    color: #263445;
+    margin: 12px 0 20px;
+}
+
+.service-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px 18px;
+    text-align: center;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+    height: 100%;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 7px 20px rgba(0,0,0,0.12);
+}
+
+.service-card i {
+    font-size: 35px;
+    color: #1572e8;
+    margin-bottom: 15px;
+}
+
+.service-card h5 {
+    color: #263445;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.service-card p {
+    color: #7b8794;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.service-btn {
+    background: #1572e8;
+    color: white;
+    border-radius: 6px;
+    padding: 8px 17px;
+    display: inline-block;
+    text-decoration: none !important;
+    font-size: 13px;
+}
+
+.service-btn:hover {
+    background: #064b9b;
+    color: white;
+}
+
+.info-box {
+    background: #eaf3ff;
+    border-left: 5px solid #1572e8;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    color: #34495e;
+}
+
+@media(max-width:576px) {
+    .dashboard-header {
+        padding: 20px;
+    }
+}
+</style>
+
+<div class="container-fluid">
+
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+        <h2>Doctor Dashboard</h2>
+        <p>Welcome to PGI VirtualCare. Manage your healthcare activities from one place.</p>
+    </div>
+
+    <!-- Statistics -->
+    <h4 class="section-heading">Dashboard Overview</h4>
+
+    <div class="row">
+
+        <div class="col-md-4 col-sm-6">
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="la la-user-md"></i>
+                </div>
+                <h6>Total Doctors</h6>
+                <h3 th:text="${totalDoctors}">0</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="la la-users"></i>
+                </div>
+                <h6>Total Patients</h6>
+                <h3 th:text="${totalPatients}">0</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="la la-calendar-check-o"></i>
+                </div>
+                <h6>Total Appointments</h6>
+                <h3 th:text="${totalAppointments}">0</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+            <div class="stat-card">
+                <div class="stat-icon red">
+                    <i class="la la-file-text"></i>
+                </div>
+                <h6>Total Prescriptions</h6>
+                <h3 th:text="${totalPrescription}">0</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="la la-check-circle"></i>
+                </div>
+                <h6>Approved Appointments</h6>
+                <h3 th:text="${approvedAppointment}">0</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+            <div class="stat-card">
+                <div class="stat-icon cyan">
+                    <i class="la la-times-circle"></i>
+                </div>
+                <h6>Cancelled Appointments</h6>
+                <h3 th:text="${cancelledAppointment}">0</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Quick Access -->
+    <h4 class="section-heading">Quick Access</h4>
+
+    <div class="row">
+
+        <div class="col-md-4 col-sm-6 mb-3">
+            <div class="service-card">
+                <i class="la la-users"></i>
+                <h5>Manage Doctors</h5>
+                <p>View and manage doctor information.</p>
+                <a th:href="@{/Docter/ManageDoctors}" class="service-btn">
+                    View Doctors
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6 mb-3">
+            <div class="service-card">
+                <i class="la la-calendar"></i>
+                <h5>Appointments</h5>
+                <p>View and manage appointment details.</p>
+                <a th:href="@{/Docter/ViewAppointments}" class="service-btn">
+                    View Appointments
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6 mb-3">
+            <div class="service-card">
+                <i class="la la-file-text"></i>
+                <h5>Prescriptions</h5>
+                <p>Check prescription information.</p>
+                <a th:href="@{/Docter/ManagePrescriptions}" class="service-btn">
+                    View Prescriptions
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Information -->
+    <div class="info-box">
+        <h5><i class="la la-heartbeat"></i> PGI VirtualCare</h5>
+        <p class="mb-0">
+            Manage patients, appointments, prescriptions and medical
+            information efficiently through your healthcare dashboard.
+        </p>
+    </div>
+
+</div>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{Admin/Adminbase::layout(~{::main})}">
+
+<main>
+
+    <style>
+        .dashboard {
+            padding: 30px;
+            background: #f4f7fc;
+            min-height: 85vh;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .welcome-section {
+            background: linear-gradient(135deg, #1769aa, #5146c8);
+            color: white;
+            padding: 35px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .welcome-section h1 {
+            font-size: 30px;
+            margin: 0 0 10px;
+        }
+
+        .welcome-section p {
+            margin: 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .dashboard-heading {
+            color: #263445;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 28px 22px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            transition: 0.3s;
+            text-decoration: none;
+            display: block;
+            border: 1px solid #edf0f5;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .card-icon {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            font-size: 34px;
+        }
+
+        .blue { background: #e5f1ff; }
+        .green { background: #e4f8ed; }
+        .orange { background: #fff0df; }
+        .purple { background: #eee9ff; }
+
+        .dashboard-card h3 {
+            color: #263445;
+            margin: 10px 0;
+            font-size: 20px;
+        }
+
+        .dashboard-card p {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .card-btn {
+            display: inline-block;
+            padding: 9px 20px;
+            border-radius: 20px;
+            background: #1769aa;
+            color: white;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        @media(max-width: 600px) {
+            .dashboard {
+                padding: 15px;
+            }
+
+            .welcome-section {
+                padding: 25px 20px;
+            }
+
+            .welcome-section h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+
+    <div class="dashboard">
+
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h1>Welcome to PGI Admin Dashboard</h1>
+            <p>Manage users, appointments and reports from one place.</p>
+        </div>
+
+        <h2 class="dashboard-heading">Admin Management</h2>
+
+        <!-- Dashboard Cards -->
+        <div class="dashboard-cards">
+
+            <!-- Manage Users -->
+            <a th:href="@{/admin/manage-users}"
+               class="dashboard-card">
+
+                <div class="card-icon blue">👥</div>
+
+                <h3>Manage Users</h3>
+
+                <p>
+                    Manage doctor, student and staff accounts.
+                    View and control user information.
+                </p>
+
+                <span class="card-btn">Manage Users →</span>
+            </a>
+
+            <!-- Appointments -->
+            <a th:href="@{/admin/appointments}"
+               class="dashboard-card">
+
+                <div class="card-icon green">📅</div>
+
+                <h3>Appointments</h3>
+
+                <p>
+                    View and manage patient appointments
+                    and appointment details.
+                </p>
+
+                <span class="card-btn">View Appointments →</span>
+            </a>
+
+            <!-- Reports -->
+            <a th:href="@{/admin/reports}"
+               class="dashboard-card">
+
+                <div class="card-icon orange">📊</div>
+
+                <h3>Reports</h3>
+
+                <p>
+                    View reports and analyze
+                    hospital management activities.
+                </p>
+
+                <span class="card-btn">View Reports →</span>
+            </a>
+
+            <!-- Enquiries -->
+            <a th:href="@{/admin/enquiries}"
+               class="dashboard-card">
+
+                <div class="card-icon purple">✉️</div>
+
+                <h3>Enquiries</h3>
+
+                <p>
+                    Check user enquiries and
+                    manage submitted messages.
+                </p>
+
+                <span class="card-btn">View Enquiries →</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+</html>

@@ -1,0 +1,60 @@
+<html th:replace="~{Patient/Patientbase::layout(~{::main})}">
+
+<body>
+	<main>
+		<div class="row">
+			<div class="col-sm-11 mx-auto">
+				<div class="card">
+					<div class="card-header bg-primary">
+						<h3 class="">Book An Appoinment</h3>
+					</div>
+					<div class="card-body">
+						<form method="post" th:object="${appointment}">
+							<div class="row p-lg-5 p-2">
+								<!--<div class="col-sm-6 mb-4">
+									<label>Select Department</label>
+									<select class="form-control" th:field="${appointment.department}">
+										<option value="">--Special Specialization--</option>
+										<option value="Cardiology">Cardiology</option>
+										<option value="Neurology">Neurology</option>
+										<option value="Orthopedics">Orthopedics</option>
+										<option value="Dermatology">Dermatology</option>
+										<option value="Genral Medical">Genral Medical</option>
+										<option value="Gynecology">Gynecology</option>
+									</select>
+								</div>
+								--><div class="col-sm-12 mb-4">
+									<label class="fw-bold">Select Docter</label>
+									<select class="form-control" th:field="${appointment.docter}">
+										<option value=" ">Select Docter</option>
+										<option th:each="docter:${docterList}" th:value="${docter.id}" th:text="${docter.name+'-'+docter.specialization}"></option>
+									
+									</select>
+								</div>
+								<div class="col-sm-6 mb-4">
+									<label class="fw-bold">Select Date</label>
+									<input type="date" class="form-control" th:field="${appointment.date}" required>
+								</div>
+								<div class="col-sm-6 mb-4">
+									<label class="fw-bold">Select Time</label>
+									<input type="time" class="form-control" th:field="${appointment.time}" required>
+								</div>
+								<div class="col-sm-12">
+									<label>Write Symtomps Here</label>
+									<textarea rows="2" class="form-control"
+										th:field="${appointment.symtomps}"></textarea>
+								</div>
+								<div class="col-sm-12 text-center">
+									<button type="submit" class="btn btn-primary mt-3">Book Appointment</button>
+								</div>
+							</div>
+
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</main>
+</body>
+
+</html>

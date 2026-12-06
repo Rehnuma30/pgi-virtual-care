@@ -1,0 +1,307 @@
+
+package com.myproject.PGIVirtualCare.Controller;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import com.myproject.PGIVirtualCare.Model.Appointment;
+import com.myproject.PGIVirtualCare.Model.Appointment.AppointmentStatus;
+import com.myproject.PGIVirtualCare.Model.Prescription;
+import com.myproject.PGIVirtualCare.Model.Users;
+import com.myproject.PGIVirtualCare.Model.Users.UserRole;
+import com.myproject.PGIVirtualCare.Repository.AppointmentRepository;
+import com.myproject.PGIVirtualCare.Repository.PrescriptionRepository;
+import com.myproject.PGIVirtualCare.Repository.UserRepository;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
+
+@Controller
+@RequestMapping("/Docter")
+public class DocterController {
+
+    @Autowired
+    private HttpSession session;
+
+    @Autowired
+    private UserRepository userRepo;
+
+    @Autowired
+    private AppointmentRepository appointmentRepo;
+
+    @Autowired
+    private PrescriptionRepository prescriptionRepo;
+
+
+    // ================= DOCTOR DASHBOARD =================
+
+    @GetMapping({"/DocterDashboard", "/DoctorDashboard"})
+    public String ShowPatientDashboard(Model model) {
+
+        if (session.getAttribute("loggedInDocter") == null) {
+            return "redirect:/DocterLogin";
+        }
+
+        model.addAttribute("totalDoctors",
+                userRepo.countByRole(UserRole.DOCTER));
+
+        model.addAttribute("totalPatients",
+                userRepo.countByRole(UserRole.PATIENT));
+
+        model.addAttribute("totalAppointments",
+                appointmentRepo.count());
+
+        // Total Prescription Count
+        model.addAttribute("totalPrescription",
+                prescriptionRepo.count());
+
+        model.addAttribute("approvedAppointment",
+                appointmentRepo.countByStatus(AppointmentStatus.APPROVED));
+
+        model.addAttribute("cancelledAppointment",
+                appointmentRepo.countByStatus(AppointmentStatus.CANCELLED));
+
+        return "Docter/DocterDashboard";
+    }
+
+
+    // ================= CHANGE PASSWORD PAGE =================
+
+    @GetMapping("/ChangePassword")
+    public String ShowChangePassword() {
+
+        if (session.getAttribute("loggedInDocter") == null) {
+            return "redirect:/DocterLogin";
+        }
+
+        return "Docter/ChangePassword";
+    }
+
+
+    // ================= CHANGE PASSWORD =================
+
+    @PostMapping("/ChangePassword")
+    public String ChangePassword(
+            HttpServletRequest request,
+            RedirectAttributes attributes) {
+
+        try {
+
+            String oldPass = request.getParameter("oldPassword");
+            String newPass = request.getParameter("newPassword");
+            String confirmPass = request.getParameter("confirmPassword");
+
+            Users doctor =
+                    (Users) session.getAttribute("loggedInDocter");
+
+            if (doctor == null) {
+                return "redirect:/DocterLogin";
+            }
+
+            if (newPass == null || confirmPass == null
+                    || !newPass.equals(confirmPass)) {
+
+                attributes.addFlashAttribute(
+                        "msg",
+                        "New Password and Confirm Password are not Same");
+
+                return "redirect:/Docter/ChangePassword";
+            }
+
+            if (oldPass != null && oldPass.equals(doctor.getPassword())) {
+
+                doctor.setPassword(newPass);
+                userRepo.save(doctor);
+
+                session.removeAttribute("loggedInDocter");
+
+                attributes.addFlashAttribute(
+                        "msg",
+                        "Password successfully Changed");
+
+                return "redirect:/DocterLogin";
+
+            } else {
+
+                attributes.addFlashAttribute(
+                        "msg",
+                        "Invalid Old Password");
+            }
+
+            return "redirect:/Docter/ChangePassword";
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+            attributes.addFlashAttribute(
+                    "msg",
+                    "Error: " + e.getMessage());
+
+            return "redirect:/Docter/ChangePassword";
+        }
+    }
+
+
+    // ================= VIEW APPOINTMENTS =================
+
+    @GetMapping("/ViewAppointments")
+    public String ShowViewAppointments(Model model) {
+
+        if (session.getAttribute("loggedInDocter") == null) {
+            return "redirect:/DocterLogin";
+        }
+
+        Users doctor =
+                (Users) session.getAttribute("loggedInDocter");
+
+        List<Appointment> appList =
+                appointmentRepo.findAllByDocter(doctor);
+
+        model.addAttribute("appList", appList);
+
+        return "Docter/ViewAppointments";
+    }
+
+
+    // ================= WRITE PRESCRIPTION PAGE =================
+
+    @GetMapping("/WritePrescription")
+    public String ShowWritePrescription(
+            @RequestParam("id") long id,
+            Model model) {
+
+        if (session.getAttribute("loggedInDocter") == null) {
+            return "redirect:/DocterLogin";
+        }
+
+        Appointment appointment =
+                appointmentRepo.findById(id).orElse(null);
+
+        if (appointment == null) {
+            return "redirect:/Docter/ViewAppointments";
+        }
+
+        Users doctor =
+                (Users) session.getAttribute("loggedInDocter");
+
+        // Check appointment belongs to logged-in doctor
+        if (appointment.getDocter() == null
+                || appointment.getDocter().getId() != doctor.getId()) {
+
+            return "redirect:/Docter/ViewAppointments";
+        }
+
+        model.addAttribute("appointment", appointment);
+        model.addAttribute("prescription", new Prescription());
+
+        return "Docter/WritePrescription";
+    }
+
+
+    // ================= SAVE PRESCRIPTION =================
+
+    @PostMapping("/WritePrescription")
+    public String WritePrescription(
+            @ModelAttribute Prescription prescription,
+            RedirectAttributes attributes,
+            @RequestParam("appointmentId") long appointmentId) {
+
+        try {
+
+            if (session.getAttribute("loggedInDocter") == null) {
+                return "redirect:/DocterLogin";
+            }
+
+            Users doctor =
+                    (Users) session.getAttribute("loggedInDocter");
+
+            Appointment appointment =
+                    appointmentRepo.findById(appointmentId).orElse(null);
+
+            if (appointment == null) {
+
+                attributes.addFlashAttribute(
+                        "msg",
+                        "Appointment Not Found");
+
+                return "redirect:/Docter/ViewAppointments";
+            }
+
+            // Check appointment belongs to logged-in doctor
+            if (appointment.getDocter() == null
+                    || appointment.getDocter().getId() != doctor.getId()) {
+
+                attributes.addFlashAttribute(
+                        "msg",
+                        "You cannot write prescription for this appointment");
+
+                return "redirect:/Docter/ViewAppointments";
+            }
+
+            // Validate prescription fields
+            if (prescription.getMedicationDetails() == null
+                    || prescription.getMedicationDetails().isBlank()
+                    || prescription.getAdvice() == null
+                    || prescription.getAdvice().isBlank()
+                    || prescription.getDiagonsis() == null
+                    || prescription.getDiagonsis().isBlank()) {
+
+                attributes.addFlashAttribute(
+                        "msg",
+                        "Please fill all prescription details");
+
+                return "redirect:/Docter/WritePrescription?id=" + appointmentId;
+            }
+
+            prescription.setAppointment(appointment);
+
+            prescription.setPrescriptionDate(LocalDateTime.now());
+
+            // Save prescription in database
+            prescriptionRepo.save(prescription);
+
+            attributes.addFlashAttribute(
+                    "msg",
+                    "Prescription Successfully Submitted");
+
+            return "redirect:/Docter/DocterDashboard";
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+            attributes.addFlashAttribute(
+                    "msg",
+                    "Prescription Save Error: " + e.getMessage());
+
+            return "redirect:/Docter/WritePrescription?id=" + appointmentId;
+        }
+    }
+
+
+    // ================= LOGOUT =================
+
+    @GetMapping("/Logout")
+    public String logout(RedirectAttributes attributes) {
+
+        session.removeAttribute("loggedInDocter");
+
+        attributes.addFlashAttribute(
+                "msg",
+                "Logged out successfully");
+
+        return "redirect:/DocterLogin";
+    }
+
+}

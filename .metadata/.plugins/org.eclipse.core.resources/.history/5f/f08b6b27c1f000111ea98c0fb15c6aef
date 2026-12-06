@@ -1,0 +1,315 @@
+```html
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org"
+      th:fragment="layout(content)">
+
+<head>
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+
+    <title>Patient-PGI Virtual Care</title>
+
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no"
+          name="viewport" />
+
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i">
+
+    <!-- Data Table CSS -->
+
+    <link rel="stylesheet" type="text/css"
+          href="https://cdn.datatables.net/1.10.20/css/jquery.dataTables.min.css">
+
+    <link rel="stylesheet" type="text/css"
+          href="https://cdn.datatables.net/buttons/1.6.1/css/buttons.dataTables.min.css">
+
+    <link rel="stylesheet"
+          href="https://cdn.datatables.net/2.1.3/css/dataTables.bootstrap5.css" />
+
+    <link rel="stylesheet" href="../assets/css/ready.css">
+
+    <link rel="stylesheet" href="../assets/css/demo.css">
+
+    <link rel="stylesheet" href="../css/table.css">
+
+    <style type="text/css">
+
+        td, th {
+            white-space: nowrap !important;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- Main Header -->
+
+    <div class="main-header">
+
+        <div class="logo-header text-center">
+
+            <a href="dashboard" class="logo">
+                PGI VirtualCare
+            </a>
+
+            <button class="navbar-toggler sidenav-toggler ml-auto"
+                    type="button"
+                    data-toggle="collapse"
+                    data-target="collapse"
+                    aria-controls="sidebar"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <button class="topbar-toggler more">
+                <i class="la la-ellipsis-v"></i>
+            </button>
+
+        </div>
+
+        <!-- Navbar Without Profile Photo -->
+
+        <nav class="navbar navbar-header navbar-expand-lg">
+
+            <div class="container-fluid">
+
+                <ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
+                </ul>
+
+            </div>
+
+        </nav>
+
+    </div>
+
+
+    <!-- Sidebar -->
+
+    <!--
+    <div class="sidebar">
+
+        <div class="scrollbar-inner sidebar-wrapper">
+
+            <div class="user">
+
+                <div class="info">
+
+                    <a class="" data-toggle="collapse"
+                       href="#collapseExample"
+                       aria-expanded="true">
+
+                        <span>
+                            <span class="user-level">Administrator</span>
+                            <span class="caret"></span>
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <ul class="nav">
+
+                <li class="nav-item" th:classappend="${active1}">
+
+                    <a href="AdminDashboard">
+
+                        <i class="la la-dashboard"></i>
+
+                        <p>Dashboard</p>
+
+                        <span class="badge badge-count"></span>
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item dropdown hidden-care"
+                    th:classappend="${active2}">
+
+                    <a class="nav-link"
+                       href="#"
+                       id="navbarDropdown"
+                       role="button"
+                       data-toggle="dropdown"
+                       aria-haspopup="true"
+                       aria-expanded="false">
+
+                        <i class="la la-user-plus"></i>
+
+                        <p style="white-space: nowrap;">Manage Doctors</p>
+
+                        <span class="badge" style="font-size: 18px;">
+                            <span class="caret" style="margin-left: -10px;"></span>
+                        </span>
+
+                    </a>
+
+                    <div class="dropdown-menu w-75"
+                         aria-labelledby="navbarDropdown">
+
+                        <a class="dropdown-item" href="AddDoctors">
+                            Add Doctors
+                        </a>
+
+                        <a class="dropdown-item" href="ViewDoctors">
+                            View & Manage Doctors
+                        </a>
+
+                    </div>
+
+                </li>
+
+                <li class="nav-item" th:classappend="${active3}">
+
+                    <a href="ManagePatients">
+
+                        <i class="la la-user-plus"></i>
+
+                        <p>Manage Patients</p>
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item" th:classappend="${active4}">
+
+                    <a href="ViewAppointments">
+
+                        <i class="la la-fonticons"></i>
+
+                        <p>View Appointments</p>
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item" th:classappend="${active5}">
+
+                    <a href="ManagePrescriptions">
+
+                        <i class="la la-bell"></i>
+
+                        <p>See Prescriptions</p>
+
+                        <span class="badge badge-success">3</span>
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item" th:classappend="${active6}">
+
+                    <a href="ManageMedicalReports">
+
+                        <i class="la la-hospital-o"></i>
+
+                        <p>Medical Reports</p>
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item" th:classappend="${active7}">
+
+                    <a href="Enquiry">
+
+                        <i class="la la-bullhorn"></i>
+
+                        <p>Enquiries</p>
+
+                        <span class="badge badge-success">3</span>
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+    -->
+
+
+    <!-- Main Panel -->
+
+    <div class="main-panel w-100">
+
+        <div class="content">
+
+            <div th:replace="${content}"></div>
+
+        </div>
+
+
+        <!-- Footer -->
+
+        <footer class="footer">
+
+            <div class="container-fluid">
+
+                <nav class="pull-left">
+
+                    <ul class="nav">
+
+                        <li class="nav-item">
+
+                            <a class="nav-link" href="dashboard">
+                                Dashboard
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link" href="#">
+                                Help
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link" href="">
+                                Licenses
+                            </a>
+
+                        </li>
+
+                    </ul>
+
+                </nav>
+
+
+                <div class="copyright ml-auto">
+
+                    2025, made with
+
+                    <i class="la la-heart heart text-danger"></i>
+
+                    by
+
+                    <a href="https://www.instagram.com/lucky_agency_4149"
+                       target="_blank">
+
+                        Rehnuma Alvi
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </footer>
+

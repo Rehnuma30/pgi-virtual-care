@@ -1,0 +1,378 @@
+
+<html th:replace="~{base::layout(~{::main})}">
+
+<body>
+
+<main>
+
+<style>
+
+/* MAIN BACKGROUND */
+
+.admin-login-page {
+    background: linear-gradient(135deg, #eaf6ff, #f7fbff);
+    min-height: 650px;
+    padding: 55px 15px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* HEADER */
+
+.login-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.login-heading h1 {
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.login-heading p {
+    color: #e6faff;
+    margin-top: 8px;
+}
+
+/* LOGIN CARD */
+
+.admin-login-card {
+    background: #ffffff;
+    border: none;
+    border-radius: 18px;
+    padding: 35px;
+    box-shadow: 0 10px 35px rgba(18, 57, 100, 0.13);
+    transition: 0.3s;
+}
+
+.admin-login-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(18, 57, 100, 0.18);
+}
+
+/* LOGIN ICON */
+
+.login-icon {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0879c9, #10c6d7);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 18px;
+}
+
+/* HEADING */
+
+.admin-login-card h3 {
+    color: #183866;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.login-subtitle {
+    color: #7b899e;
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* LABEL */
+
+.admin-login-card label {
+    color: #243c60;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* INPUT */
+
+.login-input {
+    height: 48px;
+    border: 1px solid #d5e1ef;
+    border-radius: 9px;
+    padding: 10px 13px;
+    box-shadow: none !important;
+}
+
+.login-input:focus {
+    border-color: #10b9ce;
+}
+
+/* INPUT ICON */
+
+.input-group-text {
+    background: #eafaff;
+    border: 1px solid #d5e1ef;
+    color: #0aaec8;
+    border-radius: 9px 0 0 9px;
+}
+
+.input-group .login-input {
+    border-radius: 0 9px 9px 0;
+}
+
+/* PASSWORD BUTTON */
+
+.password-toggle {
+    border: 1px solid #d5e1ef;
+    background: #ffffff;
+    color: #0aaec8;
+    border-radius: 0 9px 9px 0;
+}
+
+.password-toggle:hover {
+    background: #eafaff;
+}
+
+/* LOGIN BUTTON */
+
+.login-btn {
+    background: linear-gradient(135deg, #0879c9, #10c6d7);
+    border: none;
+    color: white;
+    padding: 12px 35px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: linear-gradient(135deg, #075da0, #079bb9);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* FOOTER TEXT */
+
+.login-footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #8290a5;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:576px) {
+
+    .admin-login-page {
+        padding: 35px 12px;
+    }
+
+    .admin-login-card {
+        padding: 25px 18px;
+    }
+
+    .login-heading h1 {
+        font-size: 25px;
+    }
+
+}
+
+</style>
+
+
+<div class="admin-login-page">
+
+    <!-- HEADER -->
+
+    <div class="login-heading">
+
+        <h1>
+            <i class="fa-solid fa-user-shield me-2"></i>
+            Admin Login
+        </h1>
+
+        <p>Welcome to PGI VirtualCare Administration Panel</p>
+
+    </div>
+
+
+    <!-- LOGIN FORM -->
+
+    <div class="row">
+
+        <div class="col-lg-5 col-md-7 col-sm-10 mx-auto">
+
+
+            <!-- MESSAGE -->
+
+            <div th:if="${msg}"
+                 class="alert alert-warning alert-dismissible fade show"
+                 role="alert">
+
+                <i class="fa-solid fa-circle-exclamation me-2"></i>
+
+                <span th:text="${msg}"></span>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"
+                        aria-label="Close">
+                </button>
+
+            </div>
+
+
+            <form action="/AdminLogin" method="post">
+
+                <div class="admin-login-card">
+
+                    <!-- LOGIN ICON -->
+
+                    <div class="login-icon">
+
+                        <i class="fa-solid fa-user-lock"></i>
+
+                    </div>
+
+
+                    <h3>Login Here</h3>
+
+                    <p class="login-subtitle">
+                        Enter your administrator credentials
+                    </p>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="mb-4">
+
+                        <label>
+                            <i class="fa-solid fa-envelope me-2"></i>
+                            Enter Username (Email)
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+
+                            <input type="email"
+                                   name="email"
+                                   placeholder="Enter your email"
+                                   required
+                                   class="form-control login-input">
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="mb-3">
+
+                        <label>
+                            <i class="fa-solid fa-lock me-2"></i>
+                            Enter Password
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="fa-solid fa-key"></i>
+                            </span>
+
+                            <input type="password"
+                                   name="password"
+                                   id="adminPassword"
+                                   placeholder="Enter your password"
+                                   required
+                                   class="form-control login-input">
+
+                            <button type="button"
+                                    class="btn password-toggle"
+                                    onclick="toggleAdminPassword()"
+                                    aria-label="Show or hide password">
+
+                                <i class="fa-solid fa-eye"
+                                   id="passwordIcon"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LOGIN BUTTON -->
+
+                    <div class="text-center mt-4">
+
+                        <button type="submit" class="btn login-btn w-100">
+
+                            <i class="fa-solid fa-right-to-bracket me-2"></i>
+                            Login Now
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- FOOTER -->
+
+                    <div class="login-footer">
+
+                        <i class="fa-solid fa-shield-halved me-1"></i>
+
+                        Secure Admin Access | PGI VirtualCare
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SHOW / HIDE PASSWORD -->
+
+<script>
+
+function toggleAdminPassword() {
+
+    let password = document.getElementById("adminPassword");
+
+    let icon = document.getElementById("passwordIcon");
+
+    if (password.type === "password") {
+
+        password.type = "text";
+
+        icon.classList.remove("fa-eye");
+
+        icon.classList.add("fa-eye-slash");
+
+    } else {
+
+        password.type = "password";
+
+        icon.classList.remove("fa-eye-slash");
+
+        icon.classList.add("fa-eye");
+
+    }
+
+}
+
+</script>
+
+</main>
+
+</body>
+
+</html>

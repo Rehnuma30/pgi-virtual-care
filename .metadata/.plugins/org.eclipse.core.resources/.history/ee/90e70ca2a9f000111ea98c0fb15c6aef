@@ -1,0 +1,259 @@
+
+package com.myproject.PGIVirtualCare.Controller;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import com.myproject.PGIVirtualCare.Model.Appointment;
+import com.myproject.PGIVirtualCare.Model.Appointment.AppointmentStatus;
+import com.myproject.PGIVirtualCare.Model.Users;
+import com.myproject.PGIVirtualCare.Model.Users.UserRole;
+import com.myproject.PGIVirtualCare.Repository.AppointmentRepository;
+import com.myproject.PGIVirtualCare.Repository.UserRepository;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
+
+@Controller
+@RequestMapping("/Patient")
+public class PatientController {
+
+    @Autowired
+    private HttpSession session;
+
+    @Autowired
+    private UserRepository userRepo;
+
+    @Autowired
+    private AppointmentRepository appointmentRepo;
+
+    // Patient Dashboard
+    @GetMapping("/PatientDashboard")
+    public String ShowPatientDashboard(Model model) {
+
+        Users patient =
+                (Users) session.getAttribute("loggedInPatient");
+
+        if (patient == null) {
+            return "redirect:/PatientLogin";
+        }
+
+        // Get Patient Details
+        model.addAttribute("patient", patient);
+
+        // Get All Patient Appointments
+        List<Appointment> appointments =
+                appointmentRepo.findAllByPatient(patient);
+
+        // Total Appointment Count
+        long totalAppointments = appointments.size();
+
+        // Pending Appointment Count
+        long pendingAppointments = appointments.stream()
+                .filter(a -> a.getStatus() == AppointmentStatus.PENDING)
+                .count();
+
+        // Other Status Appointment Count
+        long otherAppointments =
+                totalAppointments - pendingAppointments;
+
+        model.addAttribute("totalAppointments", totalAppointments);
+        model.addAttribute("pendingAppointments", pendingAppointments);
+        model.addAttribute("otherAppointments", otherAppointments);
+
+        return "Patient/PatientDashboard";
+    }
+
+    // Show Book Appointment Page
+    @GetMapping("/BookAppointment")
+    public String ShowBookAppointment(Model model) {
+
+        if (session.getAttribute("loggedInPatient") == null) {
+            return "redirect:/PatientLogin";
+        }
+
+        List<Users> doctorList =
+                userRepo.findAllByRole(UserRole.DOCTER);
+
+        model.addAttribute("docterList", doctorList);
+        model.addAttribute("appointment", new Appointment());
+
+        return "Patient/BookAppointment";
+    }
+
+    // Save Appointment
+    @PostMapping("/BookAppointment")
+    public String BookAppointment(
+            @ModelAttribute("appointment") Appointment appointment,
+            RedirectAttributes attributes) {
+
+        try {
+
+            Users patient =
+                    (Users) session.getAttribute("loggedInPatient");
+
+            if (patient == null) {
+                return "redirect:/PatientLogin";
+            }
+
+            if (appointment.getDocter() == null
+                    || appointment.getDocter().getId() == null) {
+
+                attributes.addFlashAttribute(
+                        "msg", "Please select a doctor.");
+
+                return "redirect:/Patient/BookAppointment";
+            }
+
+            Users doctor = userRepo.findById(
+                    appointment.getDocter().getId()
+            ).orElse(null);
+
+            if (doctor == null || doctor.getRole() != UserRole.DOCTER) {
+
+                attributes.addFlashAttribute(
+                        "msg", "Please select a valid doctor.");
+
+                return "redirect:/Patient/BookAppointment";
+            }
+
+            appointment.setPatient(patient);
+            appointment.setDocter(doctor);
+            appointment.setDepartment(doctor.getSpecialization());
+            appointment.setBookedAt(LocalDateTime.now());
+            appointment.setStatus(AppointmentStatus.PENDING);
+
+            appointmentRepo.save(appointment);
+
+            attributes.addFlashAttribute(
+                    "msg", "Appointment Successfully Booked!");
+
+            return "redirect:/Patient/BookAppointment";
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+            attributes.addFlashAttribute(
+                    "msg", "Error: " + e.getMessage());
+
+            return "redirect:/Patient/BookAppointment";
+        }
+    }
+
+    // View Appointment
+    @GetMapping("/ViewAppointment")
+    public String ShowViewAppointment(Model model) {
+
+        Users patient =
+                (Users) session.getAttribute("loggedInPatient");
+
+        if (patient == null) {
+            return "redirect:/PatientLogin";
+        }
+
+        List<Appointment> appointments =
+                appointmentRepo.findAllByPatient(patient);
+
+        model.addAttribute("appointments", appointments);
+
+        return "Patient/ViewAppointment";
+    }
+
+    // Show Change Password
+    @GetMapping("/ChangePassword")
+    public String showChangePassword() {
+
+        if (session.getAttribute("loggedInPatient") == null) {
+            return "redirect:/PatientLogin";
+        }
+
+        return "Patient/ChangePassword";
+    }
+
+    // Change Password
+    @PostMapping("/ChangePassword")
+    public String ChangePassword(
+            HttpServletRequest request,
+            RedirectAttributes attributes) {
+
+        try {
+
+            Users patient =
+                    (Users) session.getAttribute("loggedInPatient");
+
+            if (patient == null) {
+                return "redirect:/PatientLogin";
+            }
+
+            String oldPass = request.getParameter("oldPassword");
+            String newPass = request.getParameter("newPassword");
+            String confirmPass = request.getParameter("confirmPassword");
+
+            if (newPass == null || !newPass.equals(confirmPass)) {
+
+                attributes.addFlashAttribute(
+                        "msg",
+                        "New Password and Confirm Password are not Same"
+                );
+
+                return "redirect:/Patient/ChangePassword";
+            }
+
+            if (oldPass != null && oldPass.equals(patient.getPassword())) {
+
+                patient.setPassword(newPass);
+                userRepo.save(patient);
+
+                session.removeAttribute("loggedInPatient");
+
+                attributes.addFlashAttribute(
+                        "msg", "Password successfully Changed");
+
+                return "redirect:/PatientLogin";
+
+            } else {
+
+                attributes.addFlashAttribute(
+                        "msg", "Invalid Old Password");
+
+                return "redirect:/Patient/ChangePassword";
+            }
+
+        } catch (Exception e) {
+
+            attributes.addFlashAttribute(
+                    "msg", "Error: " + e.getMessage());
+
+            return "redirect:/Patient/ChangePassword";
+        }
+    }
+
+    // Logout
+    @GetMapping("/Logout")
+    public String logout(RedirectAttributes attributes) {
+
+        session.removeAttribute("loggedInPatient");
+
+        attributes.addFlashAttribute(
+                "msg", "Logged out successfully");
+
+        return "redirect:/PatientLogin";
+    }
+
+    // Patient Appointment
+    @GetMapping("/PatientAppointment")
+    public String PatientAppointment() {
+
+        return "redirect:/Patient/ViewAppointment";
+    }
+}

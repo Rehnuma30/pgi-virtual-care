@@ -1,0 +1,475 @@
+
+<html th:replace="~{base::layout(~{::main})}">
+<body>
+<main>
+
+<style>
+.services-page {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f5f8fc;
+    color: #26364a;
+}
+
+/* Hero Section */
+.services-hero {
+    background: linear-gradient(120deg, #073b70, #087eaa);
+    color: white;
+    padding: 75px 20px;
+    text-align: center;
+}
+
+.services-hero h1 {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.services-hero p {
+    max-width: 750px;
+    margin: auto;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #e4f3ff;
+}
+
+/* Section */
+.services-section {
+    padding: 65px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading span {
+    color: #0785b5;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #12385d;
+    margin-top: 10px;
+}
+
+.section-heading p {
+    color: #718096;
+    max-width: 650px;
+    margin: 12px auto 0;
+    line-height: 1.7;
+}
+
+/* Service Cards */
+.service-card {
+    height: 100%;
+    background: #fff;
+    border-radius: 14px;
+    padding: 30px 25px;
+    border: 1px solid #e5edf5;
+    box-shadow: 0 5px 20px rgba(20, 55, 90, 0.06);
+    transition: all 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 14px 30px rgba(20, 55, 90, 0.13);
+    border-color: #b9e4f4;
+}
+
+.service-icon {
+    width: 65px;
+    height: 65px;
+    background: #e8f6fc;
+    color: #0785b5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 27px;
+    margin-bottom: 22px;
+}
+
+.service-card h4 {
+    color: #12385d;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 13px;
+}
+
+.service-card p {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+/* Benefits */
+.benefits-section {
+    background: #eaf5fb;
+    padding: 65px 0;
+}
+
+.benefit-box {
+    background: white;
+    padding: 25px 18px;
+    border-radius: 12px;
+    height: 100%;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(20,55,90,0.05);
+}
+
+.benefit-box i {
+    font-size: 30px;
+    color: #0785b5;
+    margin-bottom: 15px;
+}
+
+.benefit-box h5 {
+    color: #12385d;
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.benefit-box p {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+/* CTA */
+.services-cta {
+    background: linear-gradient(120deg, #073b70, #087eaa);
+    padding: 55px 20px;
+    text-align: center;
+    color: white;
+}
+
+.services-cta h2 {
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.services-cta p {
+    color: #e4f3ff;
+    margin-bottom: 25px;
+}
+
+.services-cta a {
+    display: inline-block;
+    background: white;
+    color: #075b8c;
+    padding: 12px 28px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.services-cta a:hover {
+    background: #dff4ff;
+    transform: translateY(-2px);
+}
+
+@media(max-width: 576px) {
+    .services-hero h1 {
+        font-size: 30px;
+    }
+
+    .section-heading h2 {
+        font-size: 26px;
+    }
+
+    .services-section {
+        padding: 45px 0;
+    }
+}
+</style>
+
+<div class="services-page">
+
+    <!-- Hero Section -->
+    <section class="services-hero">
+        <div class="container">
+            <h1>Our Healthcare Services</h1>
+            <p>
+                Welcome to PGI Virtual Care. We provide convenient digital
+                healthcare services to help patients connect with healthcare
+                professionals and manage their medical information.
+            </p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="container">
+
+            <div class="section-heading">
+                <span>What We Provide</span>
+                <h2>Our Professional Services</h2>
+                <p>
+                    Explore our digital healthcare services designed to make
+                    appointment management, consultations and medical record
+                    access more convenient.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-user-doctor"></i>
+                        </div>
+                        <h4>Virtual Consultation</h4>
+                        <p>
+                            Connect with healthcare professionals through
+                            online consultation facilities and discuss your
+                            health-related concerns remotely.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <h4>Online Appointment Booking</h4>
+                        <p>
+                            Book appointments online, select available
+                            doctors and manage your appointment details
+                            through a convenient digital process.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-file-prescription"></i>
+                        </div>
+                        <h4>E-Prescription</h4>
+                        <p>
+                            Access digital prescriptions provided by
+                            healthcare professionals and keep your
+                            prescription information organized.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 4 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-file-medical"></i>
+                        </div>
+                        <h4>Medical Report Management</h4>
+                        <p>
+                            Store and manage medical reports and health
+                            documents in one place for easier access
+                            whenever needed.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 5 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-user-injured"></i>
+                        </div>
+                        <h4>Patient Management</h4>
+                        <p>
+                            Maintain patient profiles and organize
+                            important patient information through
+                            a structured digital system.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 6 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-user-md"></i>
+                        </div>
+                        <h4>Doctor Management</h4>
+                        <p>
+                            View doctor profiles, specialties and
+                            available information to help patients
+                            choose suitable healthcare professionals.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 7 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <h4>Patient Communication</h4>
+                        <p>
+                            Support communication between patients
+                            and healthcare professionals through
+                            available platform communication features.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 8 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <h4>Appointment History</h4>
+                        <p>
+                            Review previous and upcoming appointment
+                            information to keep track of your
+                            healthcare visits.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 9 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-bell"></i>
+                        </div>
+                        <h4>Appointment Notifications</h4>
+                        <p>
+                            Receive appointment-related updates and
+                            reminders when notification functionality
+                            is enabled on the platform.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 10 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <h4>Patient Support</h4>
+                        <p>
+                            Get assistance with platform-related
+                            questions, appointment processes and
+                            general service information.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 11 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h4>Secure Information Handling</h4>
+                        <p>
+                            Manage healthcare information using
+                            appropriate access controls and the
+                            platform's configured security features.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 12 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-hospital"></i>
+                        </div>
+                        <h4>Healthcare Information</h4>
+                        <p>
+                            Find useful information about doctors,
+                            healthcare services and available
+                            facilities through the platform.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="container">
+
+            <div class="section-heading">
+                <span>Why Choose Us</span>
+                <h2>Healthcare Made More Convenient</h2>
+                <p>
+                    Our platform brings important healthcare
+                    management features together in one place.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-6 col-lg-3">
+                    <div class="benefit-box">
+                        <i class="fa-solid fa-laptop-medical"></i>
+                        <h5>Digital Platform</h5>
+                        <p>Access available healthcare features online.</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="benefit-box">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <h5>Easy Booking</h5>
+                        <p>Manage appointments through a simple process.</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="benefit-box">
+                        <i class="fa-solid fa-folder-open"></i>
+                        <h5>Organized Records</h5>
+                        <p>Keep medical documents organized in one place.</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="benefit-box">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                        <h5>Patient Focused</h5>
+                        <p>Designed around convenient patient services.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="services-cta">
+        <div class="container">
+            <h2>Take a Step Towards Better Healthcare Management</h2>
+            <p>
+                Explore PGI Virtual Care and manage your healthcare
+                appointments and information digitally.
+            </p>
+            <a href="/">Explore Our Website</a>
+        </div>
+    </section>
+
+</div>
+
+</main>
+</body>
+</html>

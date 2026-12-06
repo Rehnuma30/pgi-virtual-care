@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org"
+      th:fragment="layout(content)">
+
+<head>
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <title>PGI VirtualCare - Admin Panel</title>
+
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no"
+          name="viewport" />
+
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900">
+
+    <!-- DataTable CSS -->
+    <link rel="stylesheet"
+          href="https://cdn.datatables.net/1.10.20/css/jquery.dataTables.min.css">
+
+    <link rel="stylesheet"
+          href="https://cdn.datatables.net/buttons/1.6.1/css/buttons.dataTables.min.css">
+
+    <link rel="stylesheet"
+          href="https://cdn.datatables.net/2.1.3/css/dataTables.bootstrap5.css">
+
+    <link rel="stylesheet" href="../assets/css/ready.css">
+    <link rel="stylesheet" href="../assets/css/demo.css">
+    <link rel="stylesheet" href="../css/table.css">
+
+    <style>
+        td, th {
+            white-space: nowrap !important;
+        }
+
+        /* Top right links */
+        .admin-top-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-left: auto;
+            list-style: none;
+            padding: 0;
+        }
+
+        .admin-top-links a {
+            text-decoration: none;
+            color: #526b80;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 12px;
+            border-radius: 6px;
+        }
+
+        .admin-top-links a:hover {
+            background: #edf6fc;
+            color: #078fc2;
+        }
+
+        .admin-top-links .logout-link {
+            color: #dc3545;
+        }
+
+        .admin-top-links .logout-link:hover {
+            background: #fff0f0;
+            color: #c82333;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- MAIN HEADER -->
+
+    <div class="main-header">
+
+        <div class="logo-header text-center">
+
+            <a href="AdminDashboard" class="logo">
+                PGI VirtualCare
+            </a>
+
+            <button class="navbar-toggler sidenav-toggler ml-auto"
+                    type="button"
+                    data-toggle="collapse"
+                    data-target="collapse"
+                    aria-controls="sidebar"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <button class="topbar-toggler more">
+                <i class="la la-ellipsis-v"></i>
+            </button>
+
+        </div>
+
+
+        <!-- TOP NAVBAR WITHOUT PROFILE -->
+
+        <nav class="navbar navbar-header navbar-expand-lg">
+
+            <div class="container-fluid">
+
+                <ul class="admin-top-links">
+
+                    <li>
+                        <a href="ChangePassword">
+                            <i class="la la-cog"></i>
+                            Change Password
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="Logout" class="logout-link">
+                            <i class="fa fa-power-off"></i>
+                            Logout
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </nav>
+
+    </div>
+
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="scrollbar-inner sidebar-wrapper">
+
+            <!-- SIDEBAR PROFILE REMOVED -->
+
+
+            <!-- SIDEBAR MENU -->
+
+            <ul class="nav">
+
+                <li class="nav-item" th:classappend="${active1}">
+
+                    <a href="AdminDashboard">
+
+                        <i class="la la-dashboard"></i>
+                        <p>Dashboard</p>
+                        <span class="badge badge-count"></span>
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item dropdown hidden-care"
+                    th:classappend="${active2}">
+
+                    <a class="nav-link"
+                       href="#"
+                       id="navbarDropdown"
+                       role="button"
+                       data-toggle="dropdown"
+                       aria-haspopup="true"
+                       aria-expanded="false">
+
+                        <i class="la la-user-plus"></i>
+
+                        <p style="white-space: nowrap;">
+                            Manage Doctors
+                        </p>
+
+                        <span class="badge" style="font-size: 18px;">
+                            <span class="caret" style="margin-left: -10px;"></span>
+                        </span>
+
+                    </a>
+
+                    <div class="dropdown-menu w-75"
+                         aria-labelledby="navbarDropdown">
+
+                        <a class="dropdown-item" href="AddDoctors">
+                            Add Doctors
+                        </a>
+
+                        <a class="dropdown-item" href="ViewDoctors">
+                            View &amp; Manage Doctors
+                        </a>
+
+                    </div>
+
+                </li>
+
+
+                <li class="nav-item" th:classappend="${active3}">
+
+                    <a href="ManagePatients">
+
+                        <i class="la la-user-plus"></i>
+                        <p>Manage Patients</p>
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item" th:classappend="${active4}">
+
+                    <a href="ViewAppointments">
+
+                        <i class="la la-fonticons"></i>
+                        <p>View Appointments</p>
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item" th:classappend="${active5}">
+
+                    <a href="ManagePrescriptions">
+
+                        <i class="la la-bell"></i>
+                        <p>See Prescriptions</p>
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item" th:classappend="${active6}">
+
+                    <a href="ManageMedicalReports">
+
+                        <i class="la la-hospital-o"></i>
+                        <p>Medical Reports</p>
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item" th:classappend="${active7}">
+
+                    <a href="Enquiry">
+
+                        <i class="la la-bullhorn"></i>
+                        <p>Enquiries</p>
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item py-4">
+                    &nbsp;
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN PANEL -->
+
+    <div class="main-panel">
+
+        <div class="content">
+
+            <div th:replace="${content}"></div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <div class="container-fluid">
+
+                <nav class="pull-left">
+
+                    <ul class="nav">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="AdminDashboard">
+                                Dashboard
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                Help
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="">
+                                Licenses
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </nav>
+
+                <div class="copyright ml-auto">
+                    2025, made with
+                    <i class="la la-heart heart text-danger"></i>
+                    by
+                    <a href="https://www.instagram.com/lucky_agency_4149"
+                       target="_blank">
+                        Saurabh Kumar Gupta
+                    </a>
+                </div>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+</div>
+
+
+<!-- MESSAGE ALERT -->
+
+<input type="hidden" id="msg"
+       th:if="${msg}"
+       th:value="${msg}">
+
+<script>
+    var msg = document.getElementById("msg");
+
+    if (msg && msg.value.trim() !== "") {
+        alert(msg.value);
+    }
+</script>
+
+
+<!-- CORE JS -->
+
+<script src="../assets/js/core/jquery.3.2.1.min.js"></script>
+<script src="../assets/js/plugin/jquery-ui-1.12.1.custom/jquery-ui.min.js"></script>
+<script src="../assets/js/core/popper.min.js"></script>
+<script src="../assets/js/core/bootstrap.min.js"></script>
+
+<script src="../assets/js/plugin/chartist/chartist.min.js"></script>
+<script src="../assets/js/plugin/chartist/plugin/chartist-plugin-tooltip.min.js"></script>
+<script src="../assets/js/plugin/bootstrap-toggle/bootstrap-toggle.min.js"></script>
+<script src="../assets/js/plugin/jquery-mapael/jquery.mapael.min.js"></script>
+<script src="../assets/js/plugin/jquery-mapael/maps/world_countries.min.js"></script>
+<script src="../assets/js/plugin/chart-circle/circles.min.js"></script>
+<script src="../assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+
+<script src="../assets/js/ready.min.js"></script>
+<script src="../assets/js/demo.js"></script>
+
+
+<!-- DATATABLE JS -->
+
+<script src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js"></script>
+
+<script src="https://cdn.datatables.net/buttons/1.6.1/js/dataTables.buttons.min.js"></script>
+
+<script src="https://cdn.datatables.net/buttons/1.6.1/js/buttons.flash.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+
+<script src="https://cdn.datatables.net/buttons/1.6.1/js/buttons.html5.min.js"></script>
+
+<script src="https://cdn.datatables.net/buttons/1.6.1/js/buttons.print.min.js"></script>
+
+
+<script>
+    $(document).ready(function () {
+
+        $('#example').DataTable({
+
+            dom: 'Bfrtip',
+
+            buttons: [
+                'copy',
+                'csv',
+                'excel',
+                'pageLength'
+            ],
+
+            lengthMenu: [
+                [10, 25, 50, 100, -1],
+                ['10', '25', '50', '100', 'all']
+            ]
+
+        });
+
+    });
+</script>
+
+
+<!-- IMAGE MODAL -->
+
+<div class="modal fade"
+     id="imageModal"
+     tabindex="-1"
+     role="dialog"
+     aria-labelledby="imageModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog" role="document">
+
+        <div class="modal-content" style="width: 80%;">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title" id="imageModalLabel">
+                    Profile Picture
+                </h5>
+
+                <button type="button"
+                        class="close"
+                        data-dismiss="modal"
+                        aria-label="Close">
+
+                    <span aria-hidden="true">&times;</span>
+
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <img id="modalImage"
+                     src=""
+                     class="img-fluid"
+                     alt="Profile Image">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- IMAGE MODAL SCRIPT -->
+
+<script>
+
+    var profileImages = document.querySelectorAll('.profile-img');
+
+    var modalImage = document.getElementById('modalImage');
+
+    var imageModalElement = document.getElementById('imageModal');
+
+    if (profileImages.length > 0 && modalImage && imageModalElement) {
+
+        profileImages.forEach(function (profileImage) {
+
+            profileImage.addEventListener('click', function () {
+
+                var imgSrc = profileImage.getAttribute('src');
+
+                modalImage.setAttribute('src', imgSrc);
+
+                $('#imageModal').modal('show');
+
+            });
+
+        });
+
+    }
+
+</script>
+
+
+</body>
+</html>

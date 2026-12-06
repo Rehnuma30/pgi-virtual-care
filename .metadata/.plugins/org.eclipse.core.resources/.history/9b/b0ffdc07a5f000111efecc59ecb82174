@@ -1,0 +1,28 @@
+// Admin Dashboard
+@GetMapping("/AdminDashboard")
+public String ShowAdminDashboard(Model model) {
+
+    if (session.getAttribute("loggedInAdmin") == null) {
+        return "redirect:/AdminLogin";
+    }
+
+    // Count Total Docters
+    long totalDoctors = userRepo.countByRole(UserRole.DOCTER);
+
+    // Count Total Patients
+    long totalPatients = userRepo.countByRole(UserRole.PATIENT);
+
+    // Count Total Appointments
+    long totalAppointments = appointmentRepo.count();
+
+    // Count Total Prescriptions
+    long totalPrescription = prescriptionRepo.count();
+
+    // Send Data to HTML
+    model.addAttribute("totalDoctors", totalDoctors);
+    model.addAttribute("totalPatients", totalPatients);
+    model.addAttribute("totalAppointments", totalAppointments);
+    model.addAttribute("totalPrescription", totalPrescription);
+
+    return "Admin/AdminDashboard";
+}

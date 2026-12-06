@@ -1,0 +1,268 @@
+package com.myproject.PGIVirtualCare.Controller;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import org.apache.catalina.User;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import com.myproject.PGIVirtualCare.API.SendAutoEmail;
+import com.myproject.PGIVirtualCare.Model.Appointment;
+import com.myproject.PGIVirtualCare.Model.Appointment.AppointmentStatus;
+import com.myproject.PGIVirtualCare.Model.Enquiry;
+import com.myproject.PGIVirtualCare.Model.Users;
+import com.myproject.PGIVirtualCare.Model.Users.userRole;
+import com.myproject.PGIVirtualCare.Model.Users.userStatus;
+import com.myproject.PGIVirtualCare.Repository.AppointmentRepository;
+import com.myproject.PGIVirtualCare.Repository.EnquiryRepository;
+import com.myproject.PGIVirtualCare.Repository.PrescriptionRepository;
+import com.myproject.PGIVirtualCare.Repository.UserRepository;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
+
+@Controller
+@RequestMapping("/Admin")
+public class AdminController {
+
+	@Autowired
+	private HttpSession session;
+
+	@Autowired
+	private UserRepository userRepo;
+
+	@Autowired
+	private EnquiryRepository enquiryRepo;
+	
+	@Autowired
+	private AppointmentRepository appointmentRepo;
+	
+	@Autowired
+	private PrescriptionRepository prescriptionRepo;
+	
+	@Autowired
+	private SendAutoEmail sendAutoEmail;
+
+	@GetMapping("/AdminDashboard")
+	public String ShowAdminDashboard(Model model) {
+		if (session.getAttribute("loggedInAdmin") == null) {
+			return "redirect:/Adminlogin";
+		}
+		model.addAttribute("totalDoctors", userRepo.countByRole(userRole.DOCTOR));
+		model.addAttribute("totalPatients", userRepo.countByRole(userRole.PATIENT));
+		model.addAttribute("totalAppointments", appointmentRepo.count());
+		model.addAttribute("totalPrescription", prescriptionRepo.count());
+		model.addAttribute("approvedAppointment", appointmentRepo.countByStatus(AppointmentStatus.APPROVED));
+		model.addAttribute("cancelledAppointment", appointmentRepo.countByStatus(AppointmentStatus.REJECTED));
+		return "Admin/AdminDashboard";
+	}
+
+	@GetMapping("/ManagePatient")
+	public String ShowManagePatient(Model model) {
+		if (session.getAttribute("loggedInAdmin") == null) {
+			return "redirect:/Adminlogin";
+		}
+
+		List<Users> patientList = userRepo.findAllByRole(userRole.PATIENT);
+		model.addAttribute("patientList", patientList.reversed());
+		return "Admin/ManagePatient";
+	}
+
+	@GetMapping("/PatientStatus")
+	public String updatepatientStatus(@RequestParam("id") long id, RedirectAttributes attributes) 
+	
+	{
+		try {
+			Users patient = userRepo.findById(id).get();
+			if(patient.getStatus().equals(userStatus.PENDING)) {
+				patient.setStatus(userStatus.APPROVED);
+				sendAutoEmail.SendConfirmationEmail(patient);
+				userRepo.save(patient);
+			}
+			else if(patient.getStatus().equals(userStatus.APPROVED))
+			{
+			patient.setStatus(userStatus.DISABLE);
+			userRepo.save(patient);
+			}
+			else {
+				patient.setStatus(userStatus.APPROVED);
+				userRepo.save(patient);
+			}
+			
+			
+			attributes.addFlashAttribute("msg", "User Status Successfully Updated");
+			
+			return "redirect:/Admin/ManagePatient";
+		} 
+		catch (Exception e)
+		
+		{
+		return "redirect:/Admin/ManagePatient";
+		}
+	}
+	
+	@GetMapping("/DeletePatient")
+	public String DeletePatient(@RequestParam("id") long id)
+	{
+		userRepo.deleteById(id);
+		return "redirect:/Admin/ManagePatient";
+	}
+	
+	
+	@GetMapping("/Enquiry")
+	public String ShowEnquiry(Model model) {
+		if (session.getAttribute("loggedInAdmin") == null) {
+			return "redirect:/Adminlogin";
+		}
+
+		List<Enquiry> enquiryList = enquiryRepo.findAll();
+		model.addAttribute("enquiryList", enquiryList);
+		return "Admin/Enquiry";
+	}
+
+	// Add Doctors --> Show Page
+	@GetMapping("/AddDoctors")
+	public String ShowAddDoctors(Model model) {
+		if (session.getAttribute("loggedInAdmin") == null) {
+			return "redirect:/Adminlogin";
+		}
+
+		Users doctor = new Users();
+		model.addAttribute("doctor", doctor);
+		return "Admin/AddDoctors";
+	}
+
+	@PostMapping("/AddDoctors")
+	public String AddDoctor(@ModelAttribute("doctor") Users doctor, RedirectAttributes attributes) {
+		try {
+
+			if (userRepo.existsByEmail(doctor.getEmail())) {
+				attributes.addFlashAttribute("msg", "User Already Exists With this Email");
+				return "redirect:/Admin/AddDoctors";
+			}
+
+			doctor.setRole(userRole.DOCTOR);
+			doctor.setStatus(userStatus.APPROVED);
+			doctor.setRegDate(LocalDateTime.now());
+			userRepo.save(doctor);
+			attributes.addFlashAttribute("msg", "Doctor Successfully Added");
+
+			return "redirect:/Admin/AddDoctors";
+
+		} catch (Exception e) {
+			attributes.addAttribute("msg", "Error : " + e.getMessage());
+			return "redirect:/Admin/AddDoctors";
+		}
+	}
+
+	@GetMapping("/ChangePassword")
+	public String ShowChangePassword() {
+		if (session.getAttribute("loggedInAdmin") == null) {
+			return "redirect:/Adminlogin";
+		}
+		return "Admin/ChangePassword";
+	}
+
+	@PostMapping("/ChangePassword")
+	public String ChangePassword(HttpServletRequest request, RedirectAttributes attributes) {
+		try {
+			String oldPass = request.getParameter("oldPassword");
+			String newPass = request.getParameter("newPassword");
+			String confirmPass = request.getParameter("confirmPassword");
+
+			if (!newPass.equals(confirmPass)) {
+				attributes.addFlashAttribute("msg", "New Password and Confirm Password are not same!");
+				return "redirect:/Admin/ChangePassword";
+			}
+
+			Users admin = (Users) session.getAttribute("loggedInAdmin");
+
+			if (oldPass.equals(admin.getPassword())) {
+				admin.setPassword(confirmPass);
+				userRepo.save(admin);
+				session.removeAttribute("loggedInAdmin");
+				attributes.addFlashAttribute("msg", "Password Successfully Changed");
+				return "redirect:/Adminlogin";
+			} else {
+				attributes.addFlashAttribute("msg", "Invalid Old Password");
+			}
+
+			return "redirect:/Admin/ChangePassword";
+		} catch (Exception e)
+
+		{
+			attributes.addFlashAttribute("msg", "Error : " + e.getMessage());
+			return "redirect:/Admin/ChangePassword";
+		}
+	}
+
+	// Logout
+
+	@GetMapping("/Logout")
+	public String Logout(RedirectAttributes attributes) {
+
+		session.removeAttribute("loggedInAdmin");
+		attributes.addFlashAttribute("msg", "Logged Out Successfully!");
+		return "redirect:/Adminlogin";
+	}
+	
+	// view doctors
+	
+	@GetMapping("/ViewDoctors")
+	public String ShowViewDoctors(Model model) {
+		if (session.getAttribute("loggedInAdmin") == null) {
+			return "redirect:/Adminlogin";
+		}
+
+		List<Users> doctorList = userRepo.findAllByRole(userRole.DOCTOR);
+		model.addAttribute("doctorList", doctorList);
+		return "Admin/ViewDoctors";
+	}
+
+	
+	//view appointments
+	
+	@GetMapping("/ViewAppointments")
+	public String ShowViewAppointments(Model model) {
+		if (session.getAttribute("loggedInAdmin") == null) {
+			return "redirect:/Adminlogin";
+		}
+
+		Users patient = (Users) session.getAttribute("loggedInPatient");;
+		List<Appointment> appointments = appointmentRepo.findAllByPatient(patient);
+		model.addAttribute("appointments", appointments);
+		return "Admin/ViewAppointments";
+	}
+	
+	//ManagePrescriptions
+	
+	@GetMapping("/ManagePrescriptions")
+	public String ShowManagePrescriptions(Model model) {
+		if (session.getAttribute("loggedInAdmin") == null) {
+			return "redirect:/Adminlogin";
+		}
+
+		List<Users> doctorList = userRepo.findAllByRole(userRole.DOCTOR);
+		model.addAttribute("doctorList", doctorList);
+		return "Admin/ManagePrescriptions";
+	}
+	
+	//ManageMedicalReports
+	
+	@GetMapping("/ManageMedicalReports")
+	public String ShowManageMedicalReports(Model model) {
+		if (session.getAttribute("loggedInAdmin") == null) {
+			return "redirect:/Adminlogin";
+		}
+
+		List<Users> doctorList = userRepo.findAllByRole(userRole.DOCTOR);
+		model.addAttribute("doctorList", doctorList);
+		return "Admin/ManageMedicalReports";
+	}
+}

@@ -1,0 +1,642 @@
+
+<html th:replace="~{base::layout(~{::main})}">
+<body>
+<main>
+
+<style>
+
+/* ===== MAIN SERVICES PAGE ===== */
+.services-page {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #344054;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.services-page * {
+    box-sizing: border-box;
+}
+
+.services-page section {
+    padding: 75px 0;
+}
+
+/* ===== HERO SECTION ===== */
+.services-hero {
+    background: linear-gradient(120deg, #103b57, #087f9c);
+    padding: 75px 15px !important;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+.services-hero .small-title {
+    color: #8ceaff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.services-hero h1 {
+    font-size: 45px;
+    font-weight: 800;
+    margin: 18px 0;
+}
+
+.services-hero h1 span {
+    color: #8ceaff;
+}
+
+.services-hero p {
+    max-width: 700px;
+    margin: auto;
+    font-size: 17px;
+    line-height: 1.9;
+    color: #e2f3f8;
+}
+
+/* ===== SECTION HEADING ===== */
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading .sub-heading {
+    color: #079bbd;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    color: #123b57;
+    font-size: 34px;
+    font-weight: 800;
+    margin-top: 12px;
+}
+
+.section-heading p {
+    color: #7b8794;
+    max-width: 650px;
+    margin: 15px auto 0;
+    line-height: 1.8;
+}
+
+.heading-line {
+    width: 60px;
+    height: 4px;
+    border-radius: 10px;
+    background: #0dcaf0;
+    margin: 18px auto 0;
+}
+
+/* ===== SERVICE CARDS ===== */
+.services-section {
+    background: #f5f9fc;
+}
+
+.service-card {
+    height: 100%;
+    background: #ffffff;
+    padding: 35px 27px;
+    border-radius: 14px;
+    border: 1px solid #e9f0f4;
+    box-shadow: 0 5px 20px rgba(16, 59, 87, .04);
+    transition: all .3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 4px;
+    background: #0dcaf0;
+    transition: .3s;
+}
+
+.service-card:hover::before {
+    width: 100%;
+}
+
+.service-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 15px 35px rgba(16, 59, 87, .12);
+    border-color: #c8edf5;
+}
+
+.service-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 15px;
+    background: #e5f7fc;
+    color: #078ba9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 29px;
+    margin-bottom: 25px;
+    transition: .3s;
+}
+
+.service-card:hover .service-icon {
+    background: #087f9c;
+    color: white;
+}
+
+.service-card h4 {
+    font-size: 20px;
+    font-weight: 750;
+    color: #123b57;
+    margin-bottom: 14px;
+}
+
+.service-card p {
+    color: #7b8794;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.service-number {
+    position: absolute;
+    right: 22px;
+    top: 20px;
+    color: #edf2f5;
+    font-size: 34px;
+    font-weight: 800;
+}
+
+/* ===== ADDITIONAL BENEFITS ===== */
+.benefits-section {
+    background: #ffffff;
+}
+
+.benefit-box {
+    text-align: center;
+    padding: 25px 15px;
+}
+
+.benefit-box i {
+    font-size: 32px;
+    color: #078ba9;
+    margin-bottom: 18px;
+}
+
+.benefit-box h5 {
+    color: #123b57;
+    font-weight: 750;
+    margin-bottom: 10px;
+}
+
+.benefit-box p {
+    color: #7b8794;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ===== CTA SECTION ===== */
+.services-cta {
+    background: #103b57;
+    color: white;
+    text-align: center;
+    padding: 65px 15px !important;
+}
+
+.services-cta h2 {
+    font-size: 34px;
+    font-weight: 800;
+}
+
+.services-cta p {
+    color: #d4e7ef;
+    margin: 15px auto 25px;
+    line-height: 1.8;
+}
+
+.services-cta a {
+    display: inline-block;
+    background: #0dcaf0;
+    color: #103b57;
+    text-decoration: none;
+    padding: 13px 30px;
+    border-radius: 7px;
+    font-weight: 750;
+    transition: .3s;
+}
+
+.services-cta a:hover {
+    background: white;
+}
+
+/* ===== FOOTER ===== */
+.services-footer {
+    background: #0c293e;
+    color: white;
+    text-align: center;
+    padding: 22px 10px !important;
+}
+
+.services-footer p {
+    margin: 0 0 5px;
+}
+
+.services-footer small {
+    color: #a9c5d5;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width: 768px) {
+
+    .services-hero h1 {
+        font-size: 34px;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .services-page section {
+        padding: 55px 0;
+    }
+
+    .service-card {
+        padding: 25px 20px;
+    }
+
+    .service-card h4 {
+        font-size: 18px;
+    }
+
+    .services-cta h2 {
+        font-size: 27px;
+    }
+}
+
+</style>
+
+
+<div class="services-page">
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="services-hero">
+
+        <div class="container">
+
+            <span class="small-title">
+                PGI VIRTUAL CARE
+            </span>
+
+            <h1>
+                Our <span>Healthcare Services</span>
+            </h1>
+
+            <p>
+                Quality healthcare made simple, accessible
+                and convenient. Explore our digital healthcare
+                services designed to make your healthcare
+                journey easier.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===== SERVICES SECTION ===== -->
+    <section class="services-section">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <span class="sub-heading">
+                    WHAT WE OFFER
+                </span>
+
+                <h2>Excellent Medical Services</h2>
+
+                <div class="heading-line"></div>
+
+                <p>
+                    We provide convenient digital healthcare
+                    solutions that help patients and doctors
+                    connect through our platform.
+                </p>
+
+            </div>
+
+
+            <div class="row g-4">
+
+                <!-- SERVICE 1 -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="service-card">
+
+                        <span class="service-number">01</span>
+
+                        <div class="service-icon">
+                            <i class="fa-solid fa-user-doctor"></i>
+                        </div>
+
+                        <h4>Virtual Consultation</h4>
+
+                        <p>
+                            Connect with healthcare professionals
+                            remotely through digital consultations.
+                            Get medical guidance conveniently
+                            from your home.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SERVICE 2 -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="service-card">
+
+                        <span class="service-number">02</span>
+
+                        <div class="service-icon">
+                            <i class="fa-solid fa-file-prescription"></i>
+                        </div>
+
+                        <h4>E-Prescription</h4>
+
+                        <p>
+                            Doctors can provide digital prescriptions
+                            for patients. Patients can access,
+                            download and print their prescriptions
+                            through the platform.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SERVICE 3 -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="service-card">
+
+                        <span class="service-number">03</span>
+
+                        <div class="service-icon">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+
+                        <h4>Appointment Booking</h4>
+
+                        <p>
+                            Book appointments with available
+                            doctors through a simple and
+                            convenient online appointment
+                            management system.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SERVICE 4 -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="service-card">
+
+                        <span class="service-number">04</span>
+
+                        <div class="service-icon">
+                            <i class="fa-solid fa-file-medical"></i>
+                        </div>
+
+                        <h4>Medical Report Management</h4>
+
+                        <p>
+                            Keep your medical reports and
+                            healthcare documents organized
+                            digitally for easier access
+                            whenever needed.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SERVICE 5 -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="service-card">
+
+                        <span class="service-number">05</span>
+
+                        <div class="service-icon">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+
+                        <h4>Patient Support</h4>
+
+                        <p>
+                            Get assistance with platform-related
+                            questions, appointment information
+                            and general service guidance
+                            through patient support.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SERVICE 6 -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="service-card">
+
+                        <span class="service-number">06</span>
+
+                        <div class="service-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+
+                        <h4>Secure Communication</h4>
+
+                        <p>
+                            We emphasize responsible handling
+                            of patient information and secure
+                            communication throughout the
+                            digital healthcare experience.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===== BENEFITS SECTION ===== -->
+    <section class="benefits-section">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <span class="sub-heading">
+                    OUR COMMITMENT
+                </span>
+
+                <h2>Healthcare With Convenience</h2>
+
+                <div class="heading-line"></div>
+
+                <p>
+                    Our platform focuses on making healthcare
+                    services easier to access and manage.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="benefit-box">
+
+                        <i class="fa-solid fa-user-doctor"></i>
+
+                        <h5>Doctor Connectivity</h5>
+
+                        <p>
+                            Convenient access to
+                            healthcare professionals.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="benefit-box">
+
+                        <i class="fa-solid fa-calendar-days"></i>
+
+                        <h5>Easy Booking</h5>
+
+                        <p>
+                            Simple online appointment
+                            requests.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="benefit-box">
+
+                        <i class="fa-solid fa-file-medical"></i>
+
+                        <h5>Digital Records</h5>
+
+                        <p>
+                            Organized healthcare
+                            information.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="benefit-box">
+
+                        <i class="fa-solid fa-heart"></i>
+
+                        <h5>Patient Focused</h5>
+
+                        <p>
+                            Designed around patient
+                            convenience.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===== CTA SECTION ===== -->
+    <section class="services-cta">
+
+        <div class="container">
+
+            <i class="fa-solid fa-heart-pulse fa-3x mb-4"
+               style="color:#0dcaf0;"></i>
+
+            <h2>
+                Your Health Deserves Better Care
+            </h2>
+
+            <p>
+                Explore PGI Virtual Care and discover
+                convenient digital healthcare services.
+            </p>
+
+            <a href="/">
+                Explore Our Platform
+                <i class="fa-solid fa-arrow-right ms-2"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="services-footer">
+
+        <div class="container">
+
+            <p>
+                &copy; 2026 PGI Virtual Care.
+                All Rights Reserved.
+            </p>
+
+            <small>
+                Empowering Health, Everywhere.
+            </small>
+
+        </div>
+
+    </footer>
+
+</div>
+
+</main>
+</body>
+</html>

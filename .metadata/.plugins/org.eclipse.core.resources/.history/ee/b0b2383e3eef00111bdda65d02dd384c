@@ -1,0 +1,80 @@
+<html th:replace="~{base::layout(~{::main})}">
+	<body>
+		<main>
+			<!-- Hero Section -->
+			<section style="background-color: #0dcaf0; padding: 60px 0;">
+			  <div class="container text-center">
+			    <h1 style="font-size: 3rem; font-weight: bold;">About Us</h1>
+			    <p class="lead" style="margin-top: 20px;">Bringing Quality Healthcare to You – Anywhere, Anytime.</p>
+			  </div>
+			</section>
+
+			<!-- Our Story -->
+			<section style="padding: 60px 0;">
+			  <div class="container">
+			    <h2 class="text-center" style="font-weight: bold; margin-bottom: 30px;">Our Story</h2>
+			    <p class="text-center" style="max-width: 800px; margin: 0 auto;">
+			      PGI Virtual Care is a revolutionary telemedicine platform designed to connect patients with certified healthcare professionals instantly. We aim to make healthcare accessible, affordable, and seamless for everyone, no matter where they are.
+			    </p>
+			  </div>
+			</section>
+
+			<!-- Mission, Vision, Values -->
+			<section style="background-color: #f1f1f1; padding: 60px 0;">
+			  <div class="container">
+			    <div class="row text-center">
+			      <div class="col-md-4 mb-4">
+			        <div style="background-color: #e9f7ef; padding: 20px; border-radius: 8px;">
+			          <h4 style="font-weight: bold;">Our Mission</h4>
+			          <p>To deliver reliable, timely, and quality healthcare using virtual technologies.</p>
+			        </div>
+			      </div>
+			      <div class="col-md-4 mb-4">
+			        <div style="background-color: #e9f7ef; padding: 20px; border-radius: 8px;">
+			          <h4 style="font-weight: bold;">Our Vision</h4>
+			          <p>To become the most trusted virtual healthcare provider for millions of lives across the nation.</p>
+			        </div>
+			      </div>
+			      <div class="col-md-4 mb-4">
+			        <div style="background-color: #e9f7ef; padding: 20px; border-radius: 8px;">
+			          <h4 style="font-weight: bold;">Our Values</h4>
+			          <p>Compassion, Accessibility, Innovation, and Patient-Centered Care.</p>
+			        </div>
+			      </div>
+			    </div>
+			  </div>
+			</section>
+
+			<!-- Team Section -->
+			<section style="padding: 60px 0;">
+			  <div class="container">
+			    <h2 class="text-center" style="font-weight: bold; margin-bottom: 40px;">Meet Our Team</h2>
+			    <div class="row justify-content-center">
+			      <!-- Team Member 1 -->
+			      <div class="col-md-4 text-center mb-4">
+			        <img src="img/PGIImages/team-1.jpg" alt="Dr. Sharma" style="border-radius: 50%; width: 150px; height: 150px;">
+			        <h5 style="margin-top: 15px; font-weight: bold;">Dr. Rakesh. Sharma</h5>
+			        <p>Founder & Medical Director</p>
+			        <p style="font-size: 0.9rem;">A visionary doctor committed to bringing equitable digital healthcare solutions to all communities.</p>
+			      </div>
+			      <!-- Team Member 2 -->
+			      <div class="col-md-4 text-center mb-4">
+			        <img src="img/PGIImages/team-2.jpg" alt="CTO Mehta" style="border-radius: 50%; width: 150px; height: 150px;">
+			        <h5 style="margin-top: 15px; font-weight: bold;">Tarak. Mehta</h5>
+			        <p>Chief Technology Officer</p>
+			        <p style="font-size: 0.9rem;">Leading the platform’s architecture to ensure security, scalability, and a seamless user experience.</p>
+			      </div>
+			    </div>
+			  </div>
+			</section>
+
+			<!-- Footer -->
+			<footer style="background-color: #343a40; color: white; padding: 30px 0;">
+			  <div class="container text-center">
+			    <p style="margin: 0;">&copy; 2025 PGI Virtual Care. All rights reserved.</p>
+			    <small>Empowering health, everywhere.</small>
+			  </div>
+			</footer>
+		</main>
+	</body>
+</html>

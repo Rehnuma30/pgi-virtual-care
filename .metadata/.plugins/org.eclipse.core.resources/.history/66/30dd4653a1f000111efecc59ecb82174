@@ -1,0 +1,60 @@
+<html th:replace="~{Admin/Adminbase::layout(~{::main})}">
+<body>
+	<main>
+		<div class="row">
+			<div class="col-sm-12">
+				<div class="card-header bg-primary p-0 text-white">
+					<h3 class="fw-bold text-center py-2">View Doctors</h3>
+				</div>
+				<div class="card-body">
+					<div class="table-responsive">
+						<table class="table table-bordered" id="example">
+							<thead>
+								<tr>
+									<th>Sr. No.</th>
+									<th>Doctor Name</th>
+									<th>Profile Pic</th>
+									<th>Age</th>
+									<th>Gender</th>
+									<th>Email</th>
+									<th>Contact No.</th>
+									<th>Aadhar No.</th>
+									<th>Address</th>
+									<th>Specialization</th>
+									<th>Reg. Date</th>
+									<th>Action</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr th:each="d, srno: ${doctorList}">
+									<td class="text-center" th:text="${srno.index+1}">#1</td>
+									<td th:text="${d.name}">ABCD</td>
+									<td>@</td>
+									<td th:text="${d.age}">00</td>
+									<td th:text="${d.gender}">abc</td>
+									<td th:text="${d.email}">example@gmail.com</td>
+									<td th:text="${d.contectNumber}">98xxxxxx10</td>
+									<td th:text="${d.adharNumber}">99xxxxxxxx00</td>
+									<td th:text="${d.address}">Unknow Address</td>
+									<td th:text="${d.specialization}">Specialization</td>
+									<td th:text="${d.regDate}">DD/MM/YYYY</td>
+									
+									<td class="text-center">
+										<a href="#" th:if="${d.status.name()=='PENDING'}" class="btn btn-warning btn-sm" th:text="${d.status}">Pending</a>
+										<a href="#" th:if="${d.status.name()=='APPROVED'}" class="btn btn-success btn-sm" th:text="${d.status}">Approved</a>
+										<a href="#" th:if="${d.status.name()=='DISABLE'}" class="btn btn-danger btn-sm" th:text="${d.status}">Disable</a>
+									</td>
+									<td>
+										<a href="#" class="btn btn-success btn-sm">Edit</a>
+										<a th:href="@{DeletePatient(id=${d.id})}" class="btn btn-danger btn-sm">Delete</a>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</main>
+</body>
+</html>

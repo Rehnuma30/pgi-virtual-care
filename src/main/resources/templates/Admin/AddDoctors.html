@@ -1,0 +1,81 @@
+<html th:replace="~{Admin/Adminbase::layout(~{::main})}">
+	<body>
+		<main>
+			<div class="row">
+				<div class="col-sm-10 mx-auto">
+					<div class="card">
+						<div class="card-header bg-primary p-0">
+							<h3 class="text-center text-white fw-bold">Add Docters</h3>
+						</div>
+						<div class="card-body">
+							<form method="post" th:object="${docter}">
+								<div class="row">
+									<div class="col-sm-6 mt-3">
+										<label class="fw-bold">Docter Name</label>
+										<input th:field="${docter.name}" type="text" class="form-control" placeholder="Docter Name" required="required"/>
+									</div>
+									
+								   <div class="col-sm-6 mt-3">
+									    <label class="fw-bold">Enter Docter Age</label>
+									    <input th:field="${docter.age}" type="number" class="form-control" placeholder="Docter age" required="required"/>
+								  </div>
+								  
+								  <div class="col-sm-6 mt-3">
+								        <label class="fw-bold">Select Docter Gender</label>
+					    			    <select th:field="${docter.gender}" class="form-control">
+											<option value="">--Select Gender--</option>
+											<option value="Male">Male</option>
+											<option value="Female">Female</option>
+										</select>
+	     					    	</div>
+									
+									<div class="col-sm-6 mt-3">
+										 <label class="fw-bold">Enter Docter Email</label>
+							   		    <input th:field="${docter.email}" type="text" class="form-control" placeholder="Docter email" required="required"/>
+								   </div>
+								   
+								   <div class="col-sm-6 mt-3">
+				       			       <label class="fw-bold">Enter Password</label>
+								       <input th:field="${docter.password}" type="password" class="form-control" placeholder="Password" required="required"/>
+								    </div>
+									
+									<div class="col-sm-6 mt-3">
+									    <label class="fw-bold">Enter Docter Contact no</label>
+									    <input th:field="${docter.contactNumber}" type="number" class="form-control" placeholder="Docter Contact No." required="required"/>
+									 </div>
+									 
+									 <div class="col-sm-6 mt-3">
+									    <label class="fw-bold">Enter Docter Aadhar No.</label>
+									 	<input th:field="${docter.aadharNumber}" type="text" pattern="\d{12}" maxlength="12s" class="form-control" placeholder="Docter Aadhar No" required="required"/>
+		    						  </div>
+									  
+									  <div class="col-sm-6 mt-3">
+								        <label class="fw-bold">Select Docter Specialization</label>
+									    <select class="form-control" th:field="${docter.specialization}">
+											<option value="">--Special Specialization--</option>
+											<option value="Cardiology">Cardiology</option>
+											<option value="Neurology">Neurology</option>
+											<option value="Orthopedics">Orthopedics</option>
+											<option value="Dermatology">Dermatology</option>
+											<option value="Genral Medical">Genral Medical</option>
+											<option value="Gynecology">Gynecology</option>
+										</select>
+									  </div>
+									  
+									  <div class="col-sm-12 mt-3">
+										<label class="fw-bold">Docter's Address</label>
+										<textarea class="form-control" th:field="${docter.address}" required="required" placeholder="Address..." cols=""></textarea>
+									  </div>
+									  
+									  <div class="col-sm-12 text-center my-4">
+										<button type="Submit" class="btn btn-primary">Add Docter</button>
+									  </div>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</main>
+	</body>
+</html>

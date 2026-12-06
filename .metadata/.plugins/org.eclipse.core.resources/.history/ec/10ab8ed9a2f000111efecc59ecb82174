@@ -1,0 +1,65 @@
+
+<html th:replace="~{Admin/Adminbase::layout(~{::main})}">
+
+<body>
+
+    <main>
+
+        <div class="container-fluid py-4">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Manage Doctors</h3>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-bordered table-hover text-center">
+
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>S.No.</th>
+                                    <th>Doctor Name</th>
+                                    <th>Email</th>
+                                    <th>Mobile</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr th:each="doctor, status : ${doctorList}">
+
+                                    <td th:text="${status.count}"></td>
+                                    <td th:text="${doctor.name}"></td>
+                                    <td th:text="${doctor.email}"></td>
+                                    <td th:text="${doctor.mobile}"></td>
+                                    <td th:text="${doctor.status}"></td>
+
+                                </tr>
+
+                                <tr th:if="${#lists.isEmpty(doctorList)}">
+                                    <td colspan="5">
+                                        No Doctors Found!
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

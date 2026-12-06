@@ -1,0 +1,1039 @@
+
+<html th:replace="~{Admin/Adminbase::layout(~{::main})}">
+
+<body>
+<main>
+
+<style>
+
+/* ===== DASHBOARD THEME ===== */
+
+.admin-dashboard {
+    background: #f1f7fc;
+    min-height: 100vh;
+    padding: 25px;
+    font-family: 'Segoe UI', sans-serif;
+    color: #243b53;
+}
+
+/* ===== HEADER ===== */
+
+.dash-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    background: #ffffff;
+    padding: 20px 24px;
+    border-radius: 14px;
+    border-left: 5px solid #0798c9;
+    box-shadow: 0 4px 18px rgba(20,70,110,.07);
+}
+
+.dash-heading h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #123b63;
+    margin: 0;
+}
+
+.dash-heading h3 i {
+    color: #0798c9;
+}
+
+.dash-heading p {
+    color: #71869b;
+    font-size: 13px;
+    margin: 6px 0 0;
+}
+
+.breadcrumb {
+    font-size: 13px;
+    color: #71869b;
+}
+
+.breadcrumb span {
+    color: #0798c9;
+    font-weight: 700;
+}
+
+/* ===== STATISTICS CARDS ===== */
+
+.stats-row {
+    row-gap: 20px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    border: none;
+    border-radius: 13px;
+    min-height: 145px;
+    padding: 20px;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(20,70,110,.12);
+    transition: .3s ease;
+    animation: slideUp .6s ease backwards;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(20,70,110,.19);
+}
+
+.stat-card .card-title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.stat-card .card-value {
+    font-size: 29px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+.stat-card .card-icon {
+    position: absolute;
+    right: 18px;
+    top: 22px;
+    font-size: 38px;
+    opacity: .22;
+    transition: .3s;
+}
+
+.stat-card:hover .card-icon {
+    transform: scale(1.2) rotate(-8deg);
+    opacity: .4;
+}
+
+.stat-card small {
+    font-size: 12px;
+    opacity: .9;
+}
+
+.progress-line {
+    width: 100%;
+    height: 5px;
+    background: rgba(255,255,255,.3);
+    border-radius: 10px;
+    margin-top: 14px;
+    overflow: hidden;
+}
+
+.progress-line span {
+    display: block;
+    height: 100%;
+    background: #ffffff;
+    border-radius: 10px;
+    animation: progressLoad 1.5s ease;
+}
+
+/* Blue theme variations */
+
+.purple {
+    background: linear-gradient(135deg,#4059a8,#647bd0);
+}
+
+.green {
+    background: linear-gradient(135deg,#078caa,#19b9c8);
+}
+
+.orange {
+    background: linear-gradient(135deg,#1679b9,#35a8d5);
+}
+
+.blue {
+    background: linear-gradient(135deg,#075a9c,#168bc8);
+}
+
+/* ===== DASHBOARD PANELS ===== */
+
+.dashboard-panel {
+    background: #ffffff;
+    border: 1px solid #e2edf5;
+    border-radius: 13px;
+    box-shadow: 0 4px 16px rgba(20,70,110,.06);
+    height: 100%;
+    transition: .3s;
+    animation: fadeIn .7s ease;
+}
+
+.dashboard-panel:hover {
+    box-shadow: 0 8px 22px rgba(20,70,110,.11);
+}
+
+.panel-header {
+    padding: 18px 20px;
+    border-bottom: 1px solid #eaf0f5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.panel-header h5 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #173e65;
+    margin: 0;
+}
+
+.panel-header small {
+    font-size: 12px;
+    color: #8296a9;
+}
+
+.panel-header i {
+    color: #0798c9;
+}
+
+.panel-body {
+    padding: 18px;
+}
+
+/* ===== CHARTS ===== */
+
+.chart-container {
+    height: 220px;
+    position: relative;
+    width: 100%;
+}
+
+.chart-summary {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    padding: 16px 5px 5px;
+}
+
+.chart-summary h6 {
+    font-size: 18px;
+    color: #0879b5;
+    font-weight: 700;
+    margin: 0;
+}
+
+.chart-summary small {
+    color: #8296a9;
+    font-size: 11px;
+}
+
+/* ===== TABLE ===== */
+
+.data-table {
+    margin: 0;
+}
+
+.data-table th {
+    color: #315675;
+    background: #edf6fc;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 14px 10px;
+    white-space: nowrap;
+}
+
+.data-table td {
+    font-size: 12px;
+    color: #526b80;
+    padding: 14px 10px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.data-table tbody tr:hover {
+    background: #f0f9fd;
+}
+
+.patient-avatar {
+    display: inline-flex;
+    width: 32px;
+    height: 32px;
+    background: #e1f4fb;
+    color: #078bb8;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    margin-right: 6px;
+}
+
+/* ===== ACTIVITY ===== */
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #edf2f6;
+    gap: 12px;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 10px;
+    background: #e5f5fc;
+    color: #078bb8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.activity-item h6 {
+    font-size: 13px;
+    color: #234867;
+    margin: 0 0 4px;
+    font-weight: 700;
+}
+
+.activity-item small {
+    font-size: 11px;
+    color: #8296a9;
+}
+
+/* ===== BADGES ===== */
+
+.data-table .badge {
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+/* ===== ANIMATIONS ===== */
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes progressLoad {
+    from { width: 0; }
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:768px) {
+
+    .admin-dashboard {
+        padding: 15px;
+    }
+
+    .dash-heading {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .dash-heading h3 {
+        font-size: 21px;
+    }
+
+    .chart-container {
+        height: 200px;
+    }
+
+}
+
+</style>
+
+
+<div class="container-fluid admin-dashboard">
+
+    <!-- HEADER -->
+
+    <div class="dash-heading">
+
+        <div>
+            <h3>
+                <i class="fas fa-th-large me-2"></i>
+                Admin Dashboard
+            </h3>
+
+            <p>Hospital Management / Dashboard Overview</p>
+        </div>
+
+        <div class="breadcrumb">
+            <i class="fas fa-home"></i>
+            Home / <span>Dashboard</span>
+        </div>
+
+    </div>
+
+
+    <!-- STATISTICS CARDS -->
+
+    <div class="row stats-row">
+
+        <!-- DOCTORS -->
+
+        <div class="col-xl-3 col-md-6 col-sm-6">
+            <div class="stat-card purple">
+
+                <div class="card-title">Total Doctors</div>
+
+                <div class="card-value"
+                     th:text="${totalDoctors}">9</div>
+
+                <small>Registered Doctors</small>
+
+                <i class="fas fa-user-md card-icon"></i>
+
+                <div class="progress-line">
+                    <span style="width:75%"></span>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- PATIENTS -->
+
+        <div class="col-xl-3 col-md-6 col-sm-6">
+            <div class="stat-card green">
+
+                <div class="card-title">Total Patients</div>
+
+                <div class="card-value"
+                     th:text="${totalPatients}">11</div>
+
+                <small>Registered Patients</small>
+
+                <i class="fas fa-users card-icon"></i>
+
+                <div class="progress-line">
+                    <span style="width:85%"></span>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- APPOINTMENTS -->
+
+        <div class="col-xl-3 col-md-6 col-sm-6">
+            <div class="stat-card orange">
+
+                <div class="card-title">Total Appointments</div>
+
+                <div class="card-value"
+                     th:text="${totalAppointments}">20</div>
+
+                <small>All Appointments</small>
+
+                <i class="fas fa-calendar-check card-icon"></i>
+
+                <div class="progress-line">
+                    <span style="width:65%"></span>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- PRESCRIPTIONS -->
+
+        <div class="col-xl-3 col-md-6 col-sm-6">
+            <div class="stat-card blue">
+
+                <div class="card-title">Total Prescriptions</div>
+
+                <div class="card-value"
+                     th:text="${totalPrescription}">5</div>
+
+                <small>Generated Prescriptions</small>
+
+                <i class="fas fa-file-medical card-icon"></i>
+
+                <div class="progress-line">
+                    <span style="width:55%"></span>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- THREE CHARTS -->
+
+    <div class="row g-4 mb-4">
+
+        <!-- PATIENT CHART -->
+
+        <div class="col-lg-4 col-md-12">
+
+            <div class="dashboard-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h5>Monthly Patients</h5>
+                        <small>Patient registration overview</small>
+                    </div>
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+
+                <div class="panel-body">
+
+                    <div class="chart-container">
+                        <canvas id="patientChart"></canvas>
+                    </div>
+
+                    < class="chart-summary">
+
+                        <div>
+                            <h6 th:text="${totalPatients}">11</h6>
+                            <small>Total Patients</small>
+                        </div>
+
+                        <div>
+                            <h6 th:text="${totalDoctors}">9</h6>
+                            <small>Total Doctors</small>
+                        </div>
+						<div>
+						                            <h6 th:text="${totalPrescription}">5</h6>
+						                            <small>Total Prescriptions</small>
+						                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- APPOINTMENT CHART -->
+
+        <div class="col-lg-4 col-md-12">
+
+            <div class="dashboard-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h5>Appointment Status</h5>
+                        <small>Appointment distribution</small>
+                    </div>
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+
+                <div class="panel-body">
+
+                    <div class="chart-container">
+                        <canvas id="appointmentChart"></canvas>
+                    </div>
+
+                    <div class="chart-summary">
+
+                        <div>
+                            <h6 th:text="${approvedAppointment}">10</h6>
+                            <small>Approved</small>
+                        </div>
+
+                        <div>
+                            <h6 th:text="${cancelledAppointment}">10</h6>
+                            <small>Cancelled</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- GROWTH CHART -->
+
+        <div class="col-lg-4 col-md-12">
+
+            <div class="dashboard-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h5>Hospital Growth</h5>
+                        <small>Monthly activity overview</small>
+                    </div>
+                    <i class="fas fa-chart-line"></i>
+                </div>
+
+                <div class="panel-body">
+
+                    <div class="chart-container">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+
+                    <div class="chart-summary">
+
+                        <div>
+                            <h6 th:text="${totalAppointments}">20</h6>
+                            <small>Appointments</small>
+                        </div>
+
+                        <div>
+                            <h6 th:text="${totalPrescription}">10</h6>
+                            <small>Prescriptions</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BOTTOM SECTION -->
+
+    <div class="row g-4 mb-4">
+
+        <!-- RECENT APPOINTMENTS -->
+
+        <div class="col-lg-7 col-md-12">
+
+            <div class="dashboard-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h5>Recent Appointments</h5>
+                        <small>Latest appointment records</small>
+                    </div>
+
+                    <i class="fas fa-calendar-check"></i>
+
+                </div>
+
+                <div class="panel-body table-responsive">
+
+                    <table class="table data-table">
+
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>
+                                    <span class="patient-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </span>
+                                    Rahul Sharma
+                                </td>
+
+                                <td>Dr. Amit</td>
+                                <td>01 Dec 2026</td>
+
+                                <td>
+                                    <span class="badge bg-success">
+                                        Approved
+                                    </span>
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td>
+                                    <span class="patient-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </span>
+                                    Priya Singh
+                                </td>
+
+                                <td>Dr. Neha</td>
+                                <td>02 Dec 2026</td>
+
+                                <td>
+                                    <span class="badge bg-warning text-dark">
+                                        Pending
+                                    </span>
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td>
+                                    <span class="patient-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </span>
+                                    Rohit Kumar
+                                </td>
+
+                                <td>Dr. Anjali</td>
+                                <td>03 Dec 2026</td>
+
+                                <td>
+                                    <span class="badge bg-danger">
+                                        Cancelled
+                                    </span>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RECENT ACTIVITY -->
+
+        <div class="col-lg-5 col-md-12">
+
+            <div class="dashboard-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h5>Hospital Activities</h5>
+                        <small>Recent system activity</small>
+                    </div>
+
+                    <i class="fas fa-bell"></i>
+
+                </div>
+
+                <div class="panel-body">
+
+                    <div class="activity-item">
+
+                        <div class="activity-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+
+                        <div>
+                            <h6>Doctor Management</h6>
+                            <small>Manage registered doctors</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="activity-item">
+
+                        <div class="activity-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+
+                        <div>
+                            <h6>Patient Management</h6>
+                            <small>Manage patient records</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="activity-item">
+
+                        <div class="activity-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+
+                        <div>
+                            <h6>Appointment Management</h6>
+                            <small>Check appointment status</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="activity-item">
+
+                        <div class="activity-icon">
+                            <i class="fas fa-file-prescription"></i>
+                        </div>
+
+                        <div>
+                            <h6>Prescription Management</h6>
+                            <small>Manage medical prescriptions</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- CHART JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+/* ===== MONTHLY PATIENTS BAR CHART ===== */
+
+new Chart(document.getElementById('patientChart'), {
+
+    type: 'bar',
+
+    data: {
+
+        labels: [
+            'Jan','Feb','Mar','Apr',
+            'May','Jun','Jul','Aug',
+            'Sep','Oct','Nov','Dec'
+        ],
+
+        datasets: [{
+            label: 'Patients',
+
+            data: [45,80,65,95,75,110,85,120,100,135,110,150],
+
+            backgroundColor: '#159bc5',
+
+            borderRadius: 6,
+
+            barThickness: 9
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+        maintainAspectRatio: false,
+
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+
+        scales: {
+
+            y: {
+                beginAtZero: true,
+
+                grid: {
+                    color: '#eaf1f6'
+                },
+
+                ticks: {
+                    color: '#71869b'
+                }
+            },
+
+            x: {
+                grid: {
+                    display: false
+                },
+
+                ticks: {
+                    color: '#71869b'
+                }
+            }
+
+        }
+
+    }
+
+});
+
+
+/* ===== APPOINTMENT DOUGHNUT CHART ===== */
+
+new Chart(document.getElementById('appointmentChart'), {
+
+    type: 'doughnut',
+
+    data: {
+
+        labels: ['Approved','Cancelled','Pending'],
+
+        datasets: [{
+
+            data: [60,20,20],
+
+            backgroundColor: [
+                '#078fc2',
+                '#526fbd',
+                '#a9dce9'
+            ],
+
+            borderWidth: 4,
+            borderColor: '#ffffff',
+            hoverOffset: 8
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+        maintainAspectRatio: false,
+
+        cutout: '70%',
+
+        plugins: {
+
+            legend: {
+                position: 'bottom',
+
+                labels: {
+                    boxWidth: 10,
+                    padding: 14,
+                    color: '#526b80'
+                }
+            }
+
+        }
+
+    }
+
+});
+
+
+/* ===== HOSPITAL GROWTH LINE CHART ===== */
+
+new Chart(document.getElementById('growthChart'), {
+
+    type: 'line',
+
+    data: {
+
+        labels: [
+            'Jan','Feb','Mar','Apr',
+            'May','Jun','Jul'
+        ],
+
+        datasets: [
+
+            {
+
+                label: 'Patients',
+
+                data: [35,55,42,70,60,95,75],
+
+                borderColor: '#078fc2',
+
+                backgroundColor: 'rgba(7,143,194,.10)',
+
+                fill: true,
+
+                tension: .4,
+
+                borderWidth: 3,
+
+                pointRadius: 3,
+
+                pointBackgroundColor: '#078fc2'
+
+            },
+
+            {
+
+                label: 'Appointments',
+
+                data: [25,40,35,55,45,75,65],
+
+                borderColor: '#526fbd',
+
+                backgroundColor: 'rgba(82,111,189,.08)',
+
+                fill: true,
+
+                tension: .4,
+
+                borderWidth: 3,
+
+                pointRadius: 3,
+
+                pointBackgroundColor: '#526fbd'
+
+            }
+
+        ]
+
+    },
+
+    options: {
+
+        responsive: true,
+        maintainAspectRatio: false,
+
+        plugins: {
+
+            legend: {
+                position: 'bottom',
+
+                labels: {
+                    boxWidth: 10,
+                    padding: 14,
+                    color: '#526b80'
+                }
+            }
+
+        },
+
+        scales: {
+
+            y: {
+                beginAtZero: true,
+
+                grid: {
+                    color: '#eaf1f6'
+                },
+
+                ticks: {
+                    color: '#71869b'
+                }
+            },
+
+            x: {
+                grid: {
+                    display: false
+                },
+
+                ticks: {
+                    color: '#71869b'
+                }
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+</main>
+</body>
+</html>

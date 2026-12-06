@@ -1,0 +1,42 @@
+<html th:replace="~{Docter/Docterbase::layout(~{::main})}">
+	<body>
+		<main>
+			<div class="row">
+				<div class="col-sm-10 mx-auto">
+					<div class="card">
+						<div class="card-header bg-primary">
+							<h4 class="text-center text-white fw-bold">Write Prescription for
+								<span th:text="${appointment.patient.name}"></span>
+							</h4>
+						</div>
+						<div class="card-body">
+							<form method="post" th:object="${prescription}">
+								<div class="row">
+                                   <div class="col-sm-12 mt-3">
+									<label class="fw-bold">Digonsis</label>
+									<textarea th:field="${prescription.diagonsis}" rows="2" required class="form-control" placeholder="Write Digonosis"></textarea>
+								   </div>
+
+								   <div class="col-sm-12 mt-3">
+								   	<label class="fw-bold">Advice</label>
+								   	<textarea th:field="${prescription.advice}" rows="2" required class="form-control" placeholder="Write Advice"></textarea>
+								   	 </div>
+									  
+									  <div class="col-sm-12 mt-3">
+									  	<label class="fw-bold">Medication Details</label>
+									  	<textarea th:field="${prescription.medicationDetails}" rows="2" required class="form-control" placeholder="Medication Details"></textarea>
+						  		       <input type="hidden" name="appointmentId" th:value="${appointment.id}">
+									 </div>
+									 
+									 <div class="col-sm-12 text-center pt-5">
+										<button class="btn btn-primary px-5" type="submit">Submit</button>
+									 </div>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</main>
+	</body>
+</html>

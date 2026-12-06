@@ -1,0 +1,514 @@
+
+<html th:replace="~{base::layout(~{::main})}">
+
+<body>
+<main>
+
+<style>
+
+/* ===== GLOBAL ===== */
+.about-page {
+    font-family: 'Segoe UI', sans-serif;
+    color: #343a40;
+}
+
+.about-page section {
+    padding: 65px 0;
+}
+
+.section-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #173b57;
+    margin-bottom: 15px;
+}
+
+.section-line {
+    width: 70px;
+    height: 4px;
+    background: #0dcaf0;
+    margin: 0 auto 35px;
+    border-radius: 10px;
+}
+
+/* ===== HERO ===== */
+.about-hero {
+    background: linear-gradient(120deg, #087990, #0dcaf0);
+    color: white;
+    padding: 100px 20px !important;
+    text-align: center;
+}
+
+.about-hero h1 {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.about-hero p {
+    font-size: 19px;
+    max-width: 700px;
+    margin: auto;
+}
+
+/* ===== STORY ===== */
+.story-text {
+    max-width: 850px;
+    margin: auto;
+    font-size: 17px;
+    line-height: 1.9;
+    color: #666;
+}
+
+/* ===== MISSION ===== */
+.mission-section {
+    background: #f4faff;
+}
+
+.info-card {
+    background: white;
+    padding: 35px 25px;
+    border-radius: 15px;
+    height: 100%;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    transition: 0.3s;
+    border-bottom: 4px solid #0dcaf0;
+}
+
+.info-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.13);
+}
+
+.info-icon {
+    width: 75px;
+    height: 75px;
+    background: #e3f8ff;
+    color: #0796b5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 20px;
+}
+
+.info-card h4 {
+    font-weight: 700;
+    color: #173b57;
+    margin-bottom: 15px;
+}
+
+.info-card p {
+    color: #777;
+    line-height: 1.7;
+}
+
+/* ===== WHY CHOOSE US ===== */
+.why-card {
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.why-icon {
+    min-width: 50px;
+    height: 50px;
+    background: #e3f8ff;
+    color: #0796b5;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.why-card h5 {
+    font-weight: 700;
+    color: #173b57;
+}
+
+/* ===== TEAM ===== */
+.team-section {
+    background: #f4faff;
+}
+
+.team-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    height: 100%;
+    transition: 0.3s;
+}
+
+.team-card:hover {
+    transform: translateY(-8px);
+}
+
+.team-card img {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #d9f6ff;
+    margin-bottom: 20px;
+}
+
+.team-card h5 {
+    font-weight: 700;
+    color: #173b57;
+}
+
+.team-role {
+    color: #0796b5;
+    font-weight: 600;
+}
+
+.team-card p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ===== CTA ===== */
+.about-cta {
+    background: linear-gradient(120deg, #087990, #0dcaf0);
+    color: white;
+    text-align: center;
+    padding: 55px 20px !important;
+}
+
+.about-cta h2 {
+    font-weight: 800;
+}
+
+.about-cta p {
+    font-size: 17px;
+}
+
+/* ===== FOOTER ===== */
+.about-footer {
+    background: #173b57;
+    color: white;
+    text-align: center;
+    padding: 25px 10px !important;
+}
+
+.about-footer p {
+    margin: 0;
+}
+
+@media(max-width: 768px) {
+    .about-hero h1 {
+        font-size: 35px;
+    }
+
+    .section-title {
+        font-size: 27px;
+    }
+}
+
+</style>
+
+<div class="about-page">
+
+    <!-- HERO SECTION -->
+    <section class="about-hero">
+        <div class="container">
+            <h1>About PGI Virtual Care</h1>
+            <p>
+                Your Health, Our Priority! Bringing Quality Healthcare
+                Closer to You Through Digital Innovation.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- OUR STORY -->
+    <section>
+        <div class="container text-center">
+
+            <h2 class="section-title">Our Story</h2>
+            <div class="section-line"></div>
+
+            <p class="story-text">
+                PGI Virtual Care is a modern telemedicine platform
+                designed to make healthcare simple, accessible and
+                convenient for everyone. Our platform connects patients
+                with healthcare professionals through digital technology.
+
+                We believe that quality healthcare should be accessible
+                to everyone, regardless of their location. Our goal is
+                to simplify the healthcare journey through online
+                appointments, medical consultations and digital
+                healthcare services.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- MISSION VISION VALUES -->
+    <section class="mission-section">
+        <div class="container">
+
+            <div class="text-center">
+                <h2 class="section-title">Our Mission & Vision</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- MISSION -->
+                <div class="col-md-4">
+                    <div class="info-card">
+
+                        <div class="info-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+
+                        <h4>Our Mission</h4>
+
+                        <p>
+                            To provide accessible, affordable and
+                            reliable healthcare services through
+                            innovative digital technology.
+                        </p>
+
+                    </div>
+                </div>
+
+                <!-- VISION -->
+                <div class="col-md-4">
+                    <div class="info-card">
+
+                        <div class="info-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+
+                        <h4>Our Vision</h4>
+
+                        <p>
+                            To build a trusted digital healthcare
+                            platform where everyone can connect
+                            with healthcare professionals easily.
+                        </p>
+
+                    </div>
+                </div>
+
+                <!-- VALUES -->
+                <div class="col-md-4">
+                    <div class="info-card">
+
+                        <div class="info-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+
+                        <h4>Our Values</h4>
+
+                        <p>
+                            Compassion, Trust, Transparency,
+                            Innovation and Patient-Centered
+                            Healthcare are our core values.
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- WHY CHOOSE US -->
+    <section>
+        <div class="container">
+
+            <div class="text-center">
+                <h2 class="section-title">Why Choose Us?</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <div class="why-card">
+                        <div class="why-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+
+                        <div>
+                            <h5>Qualified Healthcare Professionals</h5>
+                            <p>
+                                Connect with qualified healthcare
+                                professionals for medical guidance.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="why-card">
+                        <div class="why-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+
+                        <div>
+                            <h5>Easy Online Appointments</h5>
+                            <p>
+                                Book appointments online without
+                                unnecessary waiting.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="why-card">
+                        <div class="why-icon">
+                            <i class="fas fa-laptop-medical"></i>
+                        </div>
+
+                        <div>
+                            <h5>Digital Healthcare Services</h5>
+                            <p>
+                                Access healthcare services through
+                                a simple and user-friendly platform.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="why-card">
+                        <div class="why-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+
+                        <div>
+                            <h5>Privacy & Security</h5>
+                            <p>
+                                We aim to protect patient information
+                                through responsible data handling.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- OUR TEAM -->
+    <section class="team-section">
+        <div class="container">
+
+            <div class="text-center">
+                <h2 class="section-title">Meet Our Team</h2>
+                <div class="section-line"></div>
+
+                <p class="text-muted mb-5">
+                    Meet the people working behind PGI Virtual Care.
+                </p>
+            </div>
+
+            <div class="row justify-content-center g-4">
+
+                <!-- MEMBER 1 -->
+                <div class="col-md-5 col-lg-4">
+                    <div class="team-card">
+
+                        <img src="img/PGIImages/team-1.jpg"
+                             alt="Dr. Rakesh Sharma">
+
+                        <h5>Dr. Rakesh Sharma</h5>
+
+                        <p class="team-role">
+                            Founder & Medical Director
+                        </p>
+
+                        <p>
+                            Dedicated to improving healthcare
+                            accessibility and providing better
+                            patient experiences.
+                        </p>
+
+                    </div>
+                </div>
+
+                <!-- MEMBER 2 -->
+                <div class="col-md-5 col-lg-4">
+                    <div class="team-card">
+
+                        <img src="img/PGIImages/team-2.jpg"
+                             alt="Tarak Mehta">
+
+                        <h5>Tarak Mehta</h5>
+
+                        <p class="team-role">
+                            Chief Technology Officer
+                        </p>
+
+                        <p>
+                            Responsible for technology, platform
+                            development and creating a smooth
+                            digital healthcare experience.
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CTA SECTION -->
+    <section class="about-cta">
+        <div class="container">
+
+            <h2>Your Health Matters to Us!</h2>
+
+            <p class="mt-3">
+                Take the first step towards convenient digital healthcare.
+            </p>
+
+            <a href="/"
+               class="btn btn-light btn-lg mt-3 px-4"
+               style="color:#087990; font-weight:700;">
+                Explore Our Platform
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="about-footer">
+
+        <div class="container">
+
+            <p>
+                &copy; 2026 PGI Virtual Care. All Rights Reserved.
+            </p>
+
+            <small>
+                Empowering Health, Everywhere.
+            </small>
+
+        </div>
+
+    </footer>
+
+</div>
+
+</main>
+</body>
+</html>
